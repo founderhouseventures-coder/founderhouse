@@ -1,69 +1,108 @@
-import Image from "next/image";
+import { Fragment } from "react";
+import Link from "next/link";
+import Pin from "@/components/pin";
+import Stage from "@/components/stage";
+import { byStage, houses, stages, ventures, type House, type Stage as S } from "@/data/ventures";
+
+const words = (text: string) => text.split(" ").map((w, i) => (
+  <Fragment key={i}><span className="rise"><span style={{ "--i": i } as React.CSSProperties}>{w}</span></span>{" "}</Fragment>
+));
+
+const num = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve"];
 
 export default function Home() {
+  const live = ventures.filter((v) => v.shot);
+  const lead = (Object.keys(houses) as House[]).map((h) => {
+    const list = ventures.filter((v) => v.house === h);
+    return { h, list, face: list.find((v) => v.shot) };
+  });
+  const order: S[] = ["built", "preview", "live"];
+  const open = byStage("live").length;
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <>
+      <section className="container hero">
+        <div>
+          <h1 aria-label="A house where products get made.">{words("A house where products get made.")}</h1>
+          <p className="lead">Founder House Ventures builds small, honest software for India and the people who work in it.</p>
+          <div className="actions">
+            <Link className="btn btn--primary" href="/ventures">See all {ventures.length} ventures</Link>
+            <Link className="btn btn--ghost" href="/studio">How we build</Link>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <Stage items={live} />
+      </section>
+
+      <section className="container block">
+        <p className="statement reveal">{num[open] ?? open} are live. The rest are on the bench.</p>
+        <div className="statement-row reveal">
+          <p>Every product here has working code behind it. Some are open to anyone today, the others wait for their first home.</p>
+          <Link className="btn btn--ghost" href="/ventures">Open the ledger</Link>
         </div>
-      </main>
-    </div>
+      </section>
+
+      <Pin label="houses">
+        <div className="container head-row">
+          <h2 id="houses">Five houses under one roof</h2>
+          <p>Each house holds products for one kind of person. Scroll to walk through them.</p>
+        </div>
+        <div className="pin-track">
+          {lead.map(({ h, list, face }) => (
+            <Link className="house-card" href={`/ventures?house=${h}`} key={h}>
+              {face
+                // eslint-disable-next-line @next/next/no-img-element -- static screenshot
+                ? <img alt={`${face.name}, from ${houses[h].name}`} className="shot" src={face.shot} />
+                : <div className="panel"><span>{list.slice(0, 3).map((v) => v.name).join(", ")}</span></div>}
+              <h3>{houses[h].name}</h3>
+              <p>{houses[h].line}</p>
+              <div className="meta"><span>{list.length} products</span><span>{list.filter((v) => v.stage === "live").length} live</span></div>
+            </Link>
+          ))}
+        </div>
+      </Pin>
+
+      <section className="container block" aria-labelledby="stages">
+        <div className="head-row reveal">
+          <h2 id="stages">How a product moves through the house</h2>
+          <p>Three stages, coloured from first build to open door. The colour means the stage, and nothing else.</p>
+        </div>
+        <ol className="schedule">
+          {order.map((s, i) => (
+            <li className="reveal" key={s}>
+              <span className="figure">{byStage(s).length}</span>
+              <div><h3>{stages[s].name}</h3><p>{stages[s].note}</p></div>
+              <div className="track" aria-hidden>{order.map((_, k) => <i className={k <= i ? "lit" : undefined} key={k} />)}</div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="container block" aria-labelledby="open">
+        <div className="head-row reveal">
+          <h2 id="open">Open today</h2>
+          <Link className="btn btn--ghost" href="/ventures">Every venture</Link>
+        </div>
+        <table className="ledger reveal">
+          <thead><tr><th>Product</th><th className="wide">What it does</th><th className="wide">House</th><th>Stage</th></tr></thead>
+          <tbody>
+            {[...byStage("live"), ...byStage("preview")].map((v) => (
+              <tr key={v.slug}>
+                <td><Link href={`/ventures/${v.slug}`}>{v.name}</Link></td>
+                <td className="muted wide">{v.line}</td>
+                <td className="muted wide">{houses[v.house].name}</td>
+                <td><span className="heat" data-stage={v.stage}><i />{stages[v.stage].name}</span></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
+
+      <section className="band">
+        <div className="container close">
+          <h2 className="reveal">Have a problem worth a product?</h2>
+          <Link className="btn btn--primary" href="/contact">Write to the house</Link>
+        </div>
+      </section>
+    </>
   );
 }
