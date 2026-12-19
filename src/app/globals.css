@@ -14,7 +14,7 @@ html.js .reveal.in { opacity: 1; transform: none; }
 /* nav */
 .nav { position: sticky; top: 0; z-index: var(--z-sticky-nav); background: color-mix(in oklab, var(--color-paper) 82%, transparent); backdrop-filter: blur(10px); border-bottom: var(--rule-hair) solid var(--color-rule); }
 .nav .container { display: flex; align-items: center; gap: var(--space-lg); min-height: var(--nav-h); }
-.mark { font-family: var(--font-display); font-size: var(--text-xl); text-decoration: none; letter-spacing: var(--tracking-display); }
+.mark { font-family: var(--font-display); font-size: var(--text-xl); text-decoration: none; display: inline-flex; align-items: center; gap: var(--space-2); letter-spacing: var(--tracking-display); }
 .nav ul { display: flex; gap: var(--space-lg); margin: 0 0 0 auto; padding: 0; list-style: none; }
 .nav ul a { text-decoration: none; color: var(--color-ink-2); font-size: var(--text-sm); transition: color var(--dur-short) var(--ease-out); }
 .nav ul a:hover, .nav ul a[aria-current="page"] { color: var(--color-ink); }
@@ -68,26 +68,27 @@ section.block { padding-block: var(--section-gap-s); }
 .head-row { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--space-lg); margin-bottom: var(--space-2xl); }
 .head-row p { color: var(--color-ink-2); max-width: 44ch; }
 
-/* pinned houses: a horizontal run while the section is held */
-.pin { min-height: 100dvh; display: flex; flex-direction: column; justify-content: center; gap: var(--space-2xl); overflow: clip; }
-.pin-track { display: flex; gap: var(--space-xl); padding-inline: max(var(--gutter), calc((100vw - var(--container)) / 2 + var(--gutter))); will-change: transform; }
-.house-card { flex: 0 0 min(78vw, 600px); display: grid; gap: var(--space-md); text-decoration: none; }
-.house-card .shot, .house-card .panel { aspect-ratio: 16 / 10; height: auto; box-shadow: none; transition: transform var(--dur-long) var(--ease-out); }
-.house-card:hover .shot, .house-card:hover .panel { transform: translateY(-6px); }
-.house-card h3 { font-size: var(--text-2xl); }
-.house-card p { color: var(--color-ink-2); }
-.house-card .meta { display: flex; justify-content: space-between; gap: var(--space-md); color: var(--color-muted); font-size: var(--text-sm); }
+/* chapters: one product per screen; the page takes on that product's hue */
+.chapters, .chapter, .tinted { --ch-bg: oklch(0.2 0.05 var(--h)); --ch-ink: oklch(0.86 0.13 var(--h)); --ch-deep: oklch(0.28 0.08 var(--h)); }
+.chapters { background: var(--ch-bg); transition: background-color 900ms var(--ease-out); }
+.chapter { min-height: 100dvh; display: grid; align-items: center; padding-block: var(--section-gap-s); }
+.chapter-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-2xl); align-items: center; }
+.chapter-no { color: var(--ch-ink); font-size: var(--text-sm); }
+.chapter h2 { font-size: clamp(3.5rem, 8vw, 8rem); line-height: 0.95; margin-block: var(--space-sm) var(--space-md); overflow-wrap: break-word; min-width: 0; }
+.promise { font-family: var(--font-display); font-size: clamp(1.5rem, 2.4vw, 2.2rem); line-height: 1.15; color: var(--ch-ink); max-width: 22ch; }
+.why { display: grid; gap: var(--space-sm); margin-block: var(--space-xl); }
+.why div { display: grid; grid-template-columns: 4rem minmax(0, 1fr); gap: var(--space-md); padding-top: var(--space-sm); border-top: var(--rule-hair) solid color-mix(in oklab, var(--ch-ink) 25%, transparent); }
+.why dt { color: var(--ch-ink); font-size: var(--text-sm); }
+.why dd { margin: 0; color: var(--color-ink-2); }
+.chapter .shot { aspect-ratio: 16 / 10.5; height: auto; box-shadow: 0 40px 120px -30px var(--ch-deep); transition: transform var(--dur-long) var(--ease-out); }
+.chapter .shot:hover { transform: translateY(-6px) rotate(-0.4deg); }
+.btn--tint { background: var(--ch-ink); color: var(--ch-bg); }
+.btn--tint:hover { background: var(--color-ink); }
+@media (max-width: 60rem) { .chapter { min-height: 0; } .chapter-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .chapters, .chapter .shot { transition: none; } }
+
 .panel { border-radius: min(2vw, var(--radius-card)); background: var(--color-paper-2); border: var(--rule-hair) solid var(--color-rule); display: grid; place-items: center; padding: var(--space-xl); }
 .panel span { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3.5rem); line-height: 1; text-align: center; color: var(--color-ink-2); }
-@media (prefers-reduced-motion: reduce), (max-width: 60rem) { .pin { min-height: 0; padding-block: var(--section-gap-s); } .pin-track { overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: var(--space-lg); } .house-card { scroll-snap-align: start; } }
-
-/* schedule: stages as rows */
-.schedule { list-style: none; margin: 0; padding: 0; border-top: var(--rule-hair) solid var(--color-rule); }
-.schedule li { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 5fr) minmax(0, 2fr); gap: var(--gap-columns); align-items: center; padding-block: var(--space-xl); border-bottom: var(--rule-hair) solid var(--color-rule); }
-.schedule .figure { font-family: var(--font-display); font-weight: var(--display-weight); font-size: clamp(3rem, 6vw, 5.5rem); line-height: 1; letter-spacing: -0.03em; }
-.schedule h3 { font-size: var(--text-2xl); }
-.schedule p { color: var(--color-ink-2); }
-@media (max-width: 40rem) { .schedule li { grid-template-columns: minmax(0, 1fr); gap: var(--space-sm); } }
 
 /* ledger */
 .ledger { width: 100%; border-collapse: collapse; }

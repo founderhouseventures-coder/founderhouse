@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { find, houses, stages, ventures, type Stage } from "@/data/ventures";
+import { chapters, find, houses, stages, ventures, type Stage } from "@/data/ventures";
 
 export const generateStaticParams = () => ventures.map((v) => ({ slug: v.slug }));
 
@@ -19,15 +19,18 @@ export default async function Venture({ params }: PageProps<"/ventures/[slug]">)
   const prev = ventures[(i - 1 + ventures.length) % ventures.length];
   const next = ventures[(i + 1) % ventures.length];
   const step = order.indexOf(v.stage);
+  const c = chapters[v.slug];
 
   return (
+    <div className={c ? "tinted" : undefined} style={c ? { "--h": c.hue, background: "var(--ch-bg)" } as React.CSSProperties : undefined}>
     <div className="container">
       <article className="detail">
         <div>
           <Link className="heat" href={`/ventures?house=${v.house}`}>{houses[v.house].name}</Link>
           <h1 style={{ marginTop: "var(--space-md)" }}>{v.name}</h1>
-          <p className="lead">{v.line}</p>
-          {v.url && <a className="btn btn--primary" href={v.url} rel="noreferrer" target="_blank">Open {v.name}</a>}
+          <p className={c ? "promise" : "lead"}>{c?.promise ?? v.line}</p>
+          {c && <dl className="why"><div><dt>For</dt><dd>{c.who}</dd></div><div><dt>Ends</dt><dd>{c.pain}</dd></div></dl>}
+          {v.url && <a className={c ? "btn btn--tint" : "btn btn--primary"} href={v.url} rel="noreferrer" target="_blank">Open {v.name}</a>}
           <ul className="facts">
             <li><span>Stage</span><span><span className="track" aria-hidden>{order.map((_, k) => <i className={k <= step ? "lit" : undefined} key={k} />)}</span>{stages[v.stage].name}. {stages[v.stage].note}</span></li>
             <li><span>Built with</span><span>{v.stack.join(", ")}</span></li>
@@ -46,6 +49,7 @@ export default async function Venture({ params }: PageProps<"/ventures/[slug]">)
         <Link href={`/ventures/${prev.slug}`}><small>Previous</small>{prev.name}</Link>
         <Link href={`/ventures/${next.slug}`} style={{ textAlign: "right" }}><small>Next</small>{next.name}</Link>
       </nav>
+    </div>
     </div>
   );
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -10,7 +11,7 @@ export default function Nav() {
   return (
     <header className="nav">
       <div className="container">
-        <Link className="mark" href="/">Founder House</Link>
+        <Link className="mark" href="/"><Image src="/brand/mark.svg" alt="" width={28} height={28} />Founder House</Link>
         <ul>
           {links.map(([href, label]) => (
             <li key={href}><Link aria-current={path.startsWith(href) ? "page" : undefined} href={href}>{label}</Link></li>

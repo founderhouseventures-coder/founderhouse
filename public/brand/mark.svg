@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Founder House Ventures">
+  <rect width="512" height="512" rx="112" fill="#120d0b"/>
+  <path d="M112 236 256 116l144 120" fill="none" stroke="#ff6a1a" stroke-width="40" stroke-linejoin="miter" stroke-linecap="square"/>
+  <g fill="#f3e9e1">
+    <rect x="140" y="262" width="40" height="150"/>
+    <rect x="140" y="262" width="96" height="36"/>
+    <rect x="140" y="322" width="80" height="34"/>
+    <rect x="264" y="262" width="40" height="150"/>
+    <rect x="332" y="262" width="40" height="150"/>
+    <rect x="264" y="322" width="108" height="34"/>
+  </g>
+</svg>

@@ -9,8 +9,8 @@ export default function Ventures() {
   return (
     <>
       <section className="container page-head">
-        <h1>Every venture in the house</h1>
-        <p className="lead">{ventures.length} products across five houses. Pick a house, or open any product for its story.</p>
+        <h1>The workshop</h1>
+        <p className="lead">Every product in the house, open or on the bench. Pick a house, or open one for its story.</p>
       </section>
       <section className="container block" style={{ paddingTop: 0 }}>
         <Suspense><Ledger /></Suspense>

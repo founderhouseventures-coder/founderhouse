@@ -183,3 +183,14 @@ export const ventures: Venture[] = [
 
 export const byStage = (s: Stage) => ventures.filter((x) => x.stage === s);
 export const find = (slug: string) => ventures.find((x) => x.slug === slug);
+
+/** The seven doors that are open. Each gets its own colour (an oklch hue) and one promise to remember it by. */
+export const chapters: Record<string, { hue: number; promise: string; who: string; pain: string }> = {
+  kisansetu: { hue: 145, promise: "A farmer's record, in the farmer's hands.", who: "Farmers and the people who lend to them", pain: "Farm details scattered across papers, with no clear trail for credit or schemes." },
+  cramwise: { hue: 245, promise: "One page. One next step.", who: "Students facing a long exam list", pain: "A syllabus so big you never know where to start." },
+  draftloom: { hue: 15, promise: "Write how you think. Send how they read.", who: "Freelancers and teams writing to clients", pain: "Hinglish notes that take an hour to turn into a clean email." },
+  devbuddy: { hue: 195, promise: "Six months, one checklist a day.", who: "Self-taught developers chasing a first job", pain: "Studying hard without knowing if you're on track." },
+  echorelay: { hue: 330, promise: "Hear what your WebSocket hears.", who: "Developers building voice and audio apps", pain: "Audio that breaks somewhere between the mic and the server." },
+  futuresforge: { hue: 80, promise: "Practise the trade. Keep the money.", who: "People learning futures trading", pain: "Learning order types with real money on the line." },
+  "ratecart-api": { hue: 110, promise: "Every tenant, its own fair share.", who: "Teams running a multi-tenant API", pain: "One noisy client eating everyone else's quota." },
+};
