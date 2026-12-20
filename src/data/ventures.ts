@@ -28,8 +28,44 @@ export const stages: Record<Stage, { name: string; note: string }> = {
   live: { name: "Live", note: "Open to anyone today." },
 };
 
-const v = (slug: string, name: string, house: House, stage: Stage, line: string, story: string, stack: string[], url?: string, shot = false): Venture =>
-  ({ slug, name, house, stage, line, story, stack, url, shot: shot ? `/screens/${slug}.jpg` : undefined });
+// Deployed apps that answer 200; checked 2026-12-20.
+const deployed: Record<string, string> = {
+  "pulsearena": "https://pulsearena.vercel.app",
+  "gatherly": "https://gatherly-olive.vercel.app",
+  "applypost": "https://jobmail-ruby.vercel.app",
+  "hustledeck": "https://hustledeck.vercel.app",
+  "waymark": "https://waymark-goal-planner.vercel.app",
+  "workundo": "https://workundo-mauve.vercel.app",
+  "campusflow": "https://getcampusflow.vercel.app",
+  "github-goodies": "https://github-goodies.vercel.app",
+  "modelatlas": "https://modelatlas.vercel.app",
+  "vitalcue": "https://vitalcue.vercel.app",
+  "sereina11y": "https://sereina11y.vercel.app",
+  "crawl-mica": "https://crawl-mica.vercel.app",
+  "hook-lattice": "https://hook-lattice.vercel.app",
+  "status-mica": "https://status-mica.vercel.app",
+  "release-thimble": "https://release-thimble.vercel.app",
+  "signal-firn": "https://signal-firn.vercel.app",
+  "client-spindle": "https://client-spindle.vercel.app",
+  "renew-gable": "https://renew-gable.vercel.app",
+  "vendor-gable": "https://vendor-gable.vercel.app",
+  "sponsor-grove": "https://sponsor-grove.vercel.app",
+  "review-firn": "https://reviewfirn.vercel.app",
+  "people-trestle": "https://people-trestle.vercel.app",
+  "doc-spindle": "https://doc-spindle.vercel.app",
+  "grant-firn": "https://grant-firn.vercel.app",
+  "donor-mica": "https://donor-mica.vercel.app",
+  "cohort-tern": "https://cohort-tern.vercel.app",
+  "stock-marrow": "https://stock-marrow.vercel.app",
+  "trade-thimble": "https://trade-thimble.vercel.app",
+  "catalog-skein": "https://catalog-skein.vercel.app",
+  "trace-marsh": "https://trace-marsh.vercel.app",
+  "slot-skein": "https://slot-skein.vercel.app",
+  "field-beryl": "https://field-beryl.vercel.app"
+};
+
+const v = (slug: string, name: string, house: House, stage: Stage, line: string, story: string, stack: string[], url = deployed[slug], shot = false): Venture =>
+  ({ slug, name, house, stage: url && stage === "built" ? "live" : stage, line, story, stack, url, shot: shot ? `/screens/${slug}.jpg` : undefined });
 
 export const ventures: Venture[] = [
   v("kisansetu", "Unnati", "bharat", "live", "Trust, credit and clear records for India's farmers.",

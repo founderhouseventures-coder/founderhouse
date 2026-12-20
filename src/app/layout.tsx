@@ -11,7 +11,19 @@ const geist = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 export const metadata: Metadata = {
   title: { default: "Founder House Ventures", template: "%s · Founder House Ventures" },
   description: "A venture studio that builds small, honest products for India and the people who work in it.",
+  metadataBase: new URL("https://founderhouse.vercel.app"),
+  alternates: { canonical: "/" },
+  openGraph: { type: "website", siteName: "Founder House Ventures", url: "/" },
+  twitter: { card: "summary_large_image" },
 };
+
+const orgLd = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "Founder House Ventures",
+  url: "https://founderhouse.vercel.app",
+  sameAs: ["https://github.com/founderhouseventures-coder"],
+});
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
@@ -38,6 +50,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </div>
         </footer>
         <Motion />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: orgLd }} />
       </body>
     </html>
   );
