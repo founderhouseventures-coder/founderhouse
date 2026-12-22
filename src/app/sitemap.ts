@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { ventures } from "@/data/ventures";
 
-const base = "https://founderhouse.vercel.app";
+const base = "https://founderhouseventures.vercel.app";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [

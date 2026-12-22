@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Homepage concept</title>
+<style>
+:root{--bg:#f4f7f6;--ink:#10211d;--soft:#51645f;--line:#d5dfdb;--brand:#0c6b58;--on:#fff;--tint:#dcece7;--hero:#0b3d33;--hero-ink:#f1faf7;--r:14px;--font:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Roboto,"Noto Sans",sans-serif}
+body[data-kind=hotel]{--bg:#f3f4f7;--ink:#161b2b;--soft:#565e74;--line:#d8dce6;--brand:#28407f;--tint:#dfe5f4;--hero:#141d3b;--hero-ink:#f2f4fc}
+body[data-kind=restaurant]{--bg:#f7f5f4;--ink:#261512;--soft:#6b5853;--line:#e3dad7;--brand:#b3301c;--tint:#f5dfda;--hero:#33110c;--hero-ink:#fff3f0}
+body[data-kind=salon]{--bg:#f8f4f7;--ink:#2a1524;--soft:#6c5566;--line:#e6d9e2;--brand:#94306f;--tint:#f3dcea;--hero:#3a1230;--hero-ink:#fdf1f9}
+body[data-kind=coaching]{--bg:#f4f6fa;--ink:#121d33;--soft:#54607a;--line:#d6deec;--brand:#1c56c4;--tint:#dce7fb;--hero:#0e2450;--hero-ink:#f0f5ff}
+body[data-kind=gym]{--bg:#f3f4f1;--ink:#171a12;--soft:#5a6050;--line:#d9ddd0;--brand:#4b6b0a;--tint:#e3edc9;--hero:#171c0c;--hero-ink:#f7fbec}
+body[data-kind=property]{--bg:#f4f5f5;--ink:#16201f;--soft:#566463;--line:#d7dedd;--brand:#1f5f68;--tint:#d9eaec;--hero:#12343a;--hero-ink:#eff9fa}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{font:400 17px/1.6 var(--font);background:var(--bg);color:var(--ink);overflow-x:clip;padding-bottom:88px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.note{background:#ffe9a8;color:#3a2c00;font-size:14px;line-height:1.45;padding:9px 0;text-align:center}
+header{background:var(--hero);color:var(--hero-ink)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0}
+.name{font-weight:700;font-size:19px;min-width:0;overflow-wrap:anywhere}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 20px;border-radius:999px;border:1px solid transparent;font:600 16px/1.2 var(--font);cursor:pointer;background:var(--brand);color:var(--on);text-decoration:none;white-space:nowrap}
+.btn:active{transform:translateY(1px)}
+.btn.light{background:var(--hero-ink);color:var(--hero)}
+.btn.line{background:transparent;border-color:currentColor;color:inherit}
+:focus-visible{outline:3px solid #ffb300;outline-offset:3px}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:center;padding:56px 0 72px}
+h1{font-size:clamp(2.1rem,5vw,3.7rem);line-height:1.06;letter-spacing:-.025em;font-weight:700;overflow-wrap:break-word;text-wrap:balance}
+.hero p{font-size:19px;opacity:.88;margin:20px 0 28px;max-width:34em}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.panel{background:var(--bg);color:var(--ink);border-radius:var(--r);padding:24px}
+.panel h2{font-size:20px;margin-bottom:14px}
+label{display:block;font-size:14px;color:var(--soft);margin:12px 0 5px}
+input,select{width:100%;min-height:46px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:400 16px var(--font);padding:9px 12px}
+.panel .btn{width:100%;margin-top:18px}
+.msg{font-size:15px;margin-top:12px;color:var(--brand);min-height:1.5em}
+section{padding:72px 0 0}
+section h2{font-size:clamp(1.6rem,3vw,2.3rem);line-height:1.15;letter-spacing:-.015em;margin-bottom:26px;text-wrap:balance}
+.rows{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) auto;gap:20px;align-items:center;padding:19px 0;border-bottom:1px solid var(--line)}
+.row b{font-size:19px}.row span{color:var(--soft)}
+.row button{background:var(--tint);color:var(--brand);min-height:44px}
+.info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.info h3{font-size:18px;margin-bottom:6px}.info p{color:var(--soft)}
+.why{background:var(--tint);margin-top:72px;padding:56px 0}
+.why ul{padding-left:20px;display:grid;gap:10px;max-width:44em}
+.reply{position:fixed;inset:auto 0 0;background:var(--ink);color:var(--bg);z-index:5}
+.reply .wrap{display:flex;justify-content:center;align-items:center;gap:18px;padding:16px 20px;font-size:16px;text-align:center}
+@media(max-width:780px){.hero{grid-template-columns:minmax(0,1fr);gap:32px;padding:32px 0 48px}.row{grid-template-columns:minmax(0,1fr) auto}.row span{grid-column:1/-1;grid-row:2}.info{grid-template-columns:minmax(0,1fr);gap:22px}section{padding-top:56px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:active{transform:none}}
+</style>
+</head>
+<body data-kind="clinic">
+<p class="note" role="note"><span class="wrap" id="note"></span></p>
+<header><div class="wrap">
+  <div class="bar"><div class="name" data-name></div><a class="btn line" href="#visit" id="navcta"></a></div>
+  <div class="hero">
+    <div><h1 id="h1"></h1><p id="lead"></p><div class="acts"><button class="btn light" type="button" data-demo="whatsapp">WhatsApp us</button><button class="btn line" type="button" data-demo="call">Call now</button></div><p class="msg" id="tap" role="status" style="color:inherit;font-size:15px;margin:14px 0 0"></p></div>
+    <form class="panel" id="form"><h2 id="formtitle"></h2><label for="who">Your name</label><input id="who" autocomplete="off" required><label for="what" id="whatlabel"></label><select id="what"></select><button class="btn" id="formbtn"></button><p class="msg" id="sent" role="status"></p></form>
+  </div>
+</div></header>
+<main class="wrap"><section><h2 id="listtitle"></h2><div class="rows" id="rows"></div></section>
+<section id="visit"><h2>Find us</h2><div class="info"><div><h3>Address</h3><p id="addr"></p></div><div><h3>Timings</h3><p>Your real hours go here, updated in one place.</p></div><div><h3>Reviews</h3><p>Your real Google reviews go here. None are shown in this concept.</p></div></div></section></main>
+<div class="why"><div class="wrap"><h2>What this version would do for you</h2><ul id="why"></ul></div></div>
+<aside class="reply"><div class="wrap">Like the direction? Reply "yes" to the email this link came in.</div></aside>
+<script>
+(() => {
+  const KINDS = {
+    clinic:{h:(n,c)=>`Trusted care${c?` in ${c}`:''}, booked in a minute.`,lead:'See the doctor, check today\'s timings and book a visit without waiting on a call.',cta:'Book a visit',form:'Book an appointment',pick:'What do you need?',list:'Treatments and services',items:[['General consultation','First visit, reports and advice'],['Follow-up visit','Bring your last prescription'],['Diagnostics','Tests and report collection'],['Emergency','Who to call, day or night']],why:['Patients book at night, when nobody is picking up the phone','Doctor names, timings and fees answered before they call','Shows up properly when someone searches for a clinic nearby']},
+    hotel:{h:(n,c)=>`Your stay${c?` in ${c}`:''}, booked direct.`,lead:'See the rooms, ask for a date and get a reply on WhatsApp.',cta:'Check dates',form:'Ask for a room',pick:'Room type',list:'Rooms',items:[['Standard room','For one or two guests'],['Family room','Space for children'],['Suite','More room, better view'],['Events and banquets','Weddings, meetings, parties']],why:['Direct enquiries carry no travel-site commission','Guests see rooms, rules and location before they ask','One tap sends their dates to your WhatsApp']},
+    restaurant:{h:(n,c)=>'See the menu. Save a table.',lead:'Today\'s menu, directions and a table request, all on one page.',cta:'Book a table',form:'Reserve a table',pick:'Guests',opts:['2 guests','3 to 4 guests','5 to 8 guests','A party'],list:'From the menu',items:[['Starters','Your best sellers go first'],['Mains','With prices, easy to update'],['Desserts','And drinks'],['Party orders','Trays and catering']],why:['The menu opens in a second, with no PDF to download','Direct orders and tables, without an app taking a cut','Directions and timings match what Google shows']},
+    salon:{h:(n,c)=>'Pick a service. Pick a time.',lead:'Prices, stylists and open slots, without waiting for a reply.',cta:'Book a slot',form:'Book a slot',pick:'Service',list:'Services',items:[['Haircut and styling','For women and men'],['Colour','Consultation included'],['Skin and facials','Matched to your skin'],['Bridal','Trial and day-of package']],why:['Clients book after hours, when they are scrolling','Clear prices mean fewer back-and-forth messages','Reminders cut down on empty chairs']},
+    coaching:{h:(n,c)=>'Find the right batch before you visit.',lead:'Courses, timings and a free demo class, in one place parents can trust.',cta:'Book a demo class',form:'Book a free demo class',pick:'Course',list:'Courses',items:[['School tuition','Class-wise batches'],['Board exam batch','Tests and revision'],['Entrance preparation','Weekend and weekday'],['Doubt sessions','Small groups']],why:['Parents compare at night; this answers them then','Demo class requests land on your WhatsApp','Results and faculty are easy to find and check']},
+    gym:{h:(n,c)=>'Come for one session. Decide after.',lead:'Plans, timings and a trial you can book from your phone.',cta:'Book a trial',form:'Book a trial session',pick:'Goal',list:'Training',items:[['Strength','Coached floor hours'],['Weight loss','Plan and tracking'],['Group classes','Morning and evening'],['Personal training','One to one']],why:['Trial requests come in while people are still motivated','Fees and timings are clear, so walk-ins are serious','Works fast on mobile data']},
+    property:{h:(n,c)=>`Homes${c?` in ${c}`:''}, shown honestly.`,lead:'Look through current listings and ask for a visit in one tap.',cta:'Ask for a visit',form:'Plan a site visit',pick:'Looking for',list:'What we handle',items:[['Buy','Flats, floors and plots'],['Rent','Homes and offices'],['Sell or let','Get your property listed'],['Interiors','Design and execution']],why:['Buyers see listings without calling for every detail','Every enquiry arrives with name and need','Looks current, which matters for a big decision']},
+  };
+  const q = new URLSearchParams(location.search), $ = (id) => document.getElementById(id);
+  const clean = (v, n) => (v || '').replace(/[^\p{L}\p{M}\p{N} .,&'()\-]/gu, '').trim().slice(0, n);
+  const kind = Object.hasOwn(KINDS, q.get('k')) ? q.get('k') : 'clinic', k = KINDS[kind];
+  const name = clean(q.get('n'), 60) || 'Your business', city = clean(q.get('c'), 30);
+  document.body.dataset.kind = kind;
+  document.title = `Homepage concept for ${name}`;
+  document.querySelectorAll('[data-name]').forEach((e) => { e.textContent = name; });
+  $('note').textContent = `Design concept made for ${name}. This is not their official website. Text is sample text.`;
+  $('h1').textContent = k.h(name, city); $('lead').textContent = k.lead; $('navcta').textContent = 'Find us';
+  $('formtitle').textContent = k.form; $('whatlabel').textContent = k.pick; $('formbtn').textContent = k.cta; $('listtitle').textContent = k.list;
+  $('addr').textContent = city ? `${city}. Your full address and a map go here.` : 'Your full address and a map go here.';
+  (k.opts || k.items.map((i) => i[0])).forEach((t) => $('what').add(new Option(t)));
+  k.items.forEach(([title, text]) => {
+    const row = document.createElement('div'), b = document.createElement('b'), s = document.createElement('span'), ask = document.createElement('button');
+    row.className = 'row'; b.textContent = title; s.textContent = text; ask.className = 'btn'; ask.type = 'button'; ask.textContent = 'Ask';
+    ask.setAttribute('aria-label', `Ask about ${title}`);
+    ask.addEventListener('click', () => { if (!k.opts) $('what').value = title; $('who').focus(); });
+    row.append(b, s, ask); $('rows').append(row);
+  });
+  k.why.forEach((t) => { const li = document.createElement('li'); li.textContent = t; $('why').append(li); });
+  const told = { whatsapp: 'On the real site this opens your WhatsApp with the message ready.', call: 'On the real site this dials your number.' };
+  document.querySelectorAll('[data-demo]').forEach((b) => b.addEventListener('click', () => { $('tap').textContent = told[b.dataset.demo]; }));
+  $('form').addEventListener('submit', (e) => { e.preventDefault(); $('sent').textContent = 'On the real site this request reaches your WhatsApp. Nothing was sent or saved here.'; });
+})();
+</script>
+</body>
+</html>
