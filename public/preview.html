@@ -63,11 +63,11 @@ section h2{font-size:clamp(1.6rem,3vw,2.3rem);line-height:1.15;letter-spacing:-.
   </div>
 </div></header>
 <main class="wrap"><section><h2 id="listtitle"></h2><div class="rows" id="rows"></div></section>
-<section id="visit"><h2>Find us</h2><div class="info"><div><h3>Address</h3><p id="addr"></p></div><div><h3>Timings</h3><p>Your real hours go here, updated in one place.</p></div><div><h3>Reviews</h3><p>Your real Google reviews go here. None are shown in this concept.</p></div></div></section></main>
+<section id="visit"><h2>Find us</h2><div class="info"><div><h3>Address</h3><p id="addr"></p></div><div><h3>Timings</h3><p id="hours">Your real hours go here, updated in one place.</p></div><div><h3>Reviews</h3><p>Your real Google reviews go here. None are shown in this concept.</p></div></div></section></main>
 <div class="why"><div class="wrap"><h2>What this version would do for you</h2><ul id="why"></ul></div></div>
-<aside class="reply"><div class="wrap">Like the direction? Reply "yes" to the email this link came in.</div></aside>
+<aside class="reply"><div class="wrap" id="ask">Like the direction? Reply "yes" to the email this link came in.</div></aside>
 <script>
-(() => {
+(async () => {
   const KINDS = {
     clinic:{h:(n,c)=>`Trusted care${c?` in ${c}`:''}, booked in a minute.`,lead:'See the doctor, check today\'s timings and book a visit without waiting on a call.',cta:'Book a visit',form:'Book an appointment',pick:'What do you need?',list:'Treatments and services',items:[['General consultation','First visit, reports and advice'],['Follow-up visit','Bring your last prescription'],['Diagnostics','Tests and report collection'],['Emergency','Who to call, day or night']],why:['Patients book at night, when nobody is picking up the phone','Doctor names, timings and fees answered before they call','Shows up properly when someone searches for a clinic nearby']},
     hotel:{h:(n,c)=>`Your stay${c?` in ${c}`:''}, booked direct.`,lead:'See the rooms, ask for a date and get a reply on WhatsApp.',cta:'Check dates',form:'Ask for a room',pick:'Room type',list:'Rooms',items:[['Standard room','For one or two guests'],['Family room','Space for children'],['Suite','More room, better view'],['Events and banquets','Weddings, meetings, parties']],why:['Direct enquiries carry no travel-site commission','Guests see rooms, rules and location before they ask','One tap sends their dates to your WhatsApp']},
@@ -79,15 +79,28 @@ section h2{font-size:clamp(1.6rem,3vw,2.3rem);line-height:1.15;letter-spacing:-.
   };
   const q = new URLSearchParams(location.search), $ = (id) => document.getElementById(id);
   const clean = (v, n) => (v || '').replace(/[^\p{L}\p{M}\p{N} .,&'()\-]/gu, '').trim().slice(0, n);
-  const kind = Object.hasOwn(KINDS, q.get('k')) ? q.get('k') : 'clinic', k = KINDS[kind];
-  const name = clean(q.get('n'), 60) || 'Your business', city = clean(q.get('c'), 30);
+  // A client draft arrives signed after the '#'. Without a valid signature the page stays a plain concept, so nobody can put their own words here.
+  const PUB = {"kty": "EC", "crv": "P-256", "x": "XMaOuYM0f51G3M3W3kbywXS4q3rnPPQdQl4eMZxR5kA", "y": "mVe48UfKpQdTnZLOtljzZt_wVY5xhodFT7yMvJTwtzY"};
+  const bytes = (t) => Uint8Array.from(atob(t.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0));
+  const draft = await (async () => {
+    try {
+      const [data, sig] = new URLSearchParams(location.hash.slice(1)).get('d').split('.').map(bytes);
+      const key = await crypto.subtle.importKey('jwk', PUB, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['verify']);
+      return (await crypto.subtle.verify({ name: 'ECDSA', hash: 'SHA-256' }, key, sig, data)) ? JSON.parse(new TextDecoder().decode(data)) : null;
+    } catch { return null; }
+  })();
+  const pick = (key) => (draft ? draft[key] : q.get(key));
+  const kind = Object.hasOwn(KINDS, pick('k')) ? pick('k') : 'clinic', k = { ...KINDS[kind] };
+  const name = clean(pick('n'), 60) || 'Your business', city = clean(pick('c'), 30);
+  if (draft) { k.items = draft.s; $('hours').textContent = draft.h || 'Send me your timings and they go here.'; }
   document.body.dataset.kind = kind;
+  if (draft) $('ask').textContent = 'What should change? Reply to the email this link came in.';
   document.title = `Homepage concept for ${name}`;
   document.querySelectorAll('[data-name]').forEach((e) => { e.textContent = name; });
-  $('note').textContent = `Design concept made for ${name}. This is not their official website. Text is sample text.`;
+  $('note').textContent = `Design concept made for ${name}. This is not their official website. ${draft ? 'First draft with the details you sent.' : 'Text is sample text.'}`;
   $('h1').textContent = k.h(name, city); $('lead').textContent = k.lead; $('navcta').textContent = 'Find us';
   $('formtitle').textContent = k.form; $('whatlabel').textContent = k.pick; $('formbtn').textContent = k.cta; $('listtitle').textContent = k.list;
-  $('addr').textContent = city ? `${city}. Your full address and a map go here.` : 'Your full address and a map go here.';
+  $('addr').textContent = draft?.a ? draft.a : city ? `${city}. Your full address and a map go here.` : 'Your full address and a map go here.';
   (k.opts || k.items.map((i) => i[0])).forEach((t) => $('what').add(new Option(t)));
   k.items.forEach(([title, text]) => {
     const row = document.createElement('div'), b = document.createElement('b'), s = document.createElement('span'), ask = document.createElement('button');
