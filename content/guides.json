@@ -1,1 +1,50 @@
-[]
+[
+  {
+    "slug": "how-to-validate-a-software-idea-cheaply",
+    "title": "How to validate a software idea in India before you build it",
+    "description": "Four cheap tests, what counts as a real yes, and when to stop. For first-time founders.",
+    "date": "2026-12-23",
+    "body": [
+      "Validation is not asking friends whether an idea is good. It is finding out whether strangers will give you something they value: time, data, a referral or money.",
+      "## Name one person",
+      "\"Small businesses\" is not a customer. \"The person who does billing at a twelve-table restaurant\" is. If you cannot name ten such people you could contact this week, choose a narrower group.",
+      "## Test one: talk about the past",
+      "Ask what happened last time, not what they would do. \"How did you handle the last late payment?\" gives facts. \"Would you use an app for this?\" gives politeness. Ten talks usually show whether the pain is real.",
+      "## Test two: do it by hand",
+      "Offer the result without software. Prepare the report yourself, in a spreadsheet, for three people. You learn the real steps, and you find out which part they thank you for.",
+      "## Test three: one honest page",
+      "Write what it does, who it is for and the price. Send it to the people you spoke to. Do not pretend that the product exists; say it is in early access and ask for an email.",
+      "## Test four: ask for money",
+      "A small advance, a paid pilot or a signed order is worth more than a hundred kind words. If nobody pays even a little for the hand-made version, a login screen will not change that.",
+      "## What counts as yes",
+      "They introduce you to someone else. They send you their real data. They ask when they can start. \"Nice idea, keep me posted\" is a no.",
+      "## Decide in advance when to stop",
+      "Write it down before you begin: \"If fewer than three out of fifteen agree to a paid trial, I will change the customer or the problem.\" Then obey the note. Stopping early is the cheapest success a founder can have."
+    ]
+  },
+  {
+    "slug": "how-to-price-a-small-software-product-in-inr",
+    "title": "How to price a small software product in India",
+    "description": "Pick a unit, find a floor and a ceiling, choose simple plans, and change prices without upsetting customers.",
+    "date": "2026-12-23",
+    "body": [
+      "There is no perfect price. There is a price you can explain in one sentence, that leaves you enough to keep the product alive.",
+      "## Choose what you charge for",
+      "Per month, per user, per project or once. Match it to how the customer sees value. A shop that uses you daily accepts monthly. Someone filing one document a year does not.",
+      "## Find the floor",
+      "Add what each customer costs you: hosting, messages, payment fees, and above all your support time. Support is the cost that new founders forget. If a customer needs one call a month, price for it.",
+      "## Find the ceiling",
+      "What does the problem cost today? Two hours of staff time a week, a missed renewal, a lost order. You can fairly charge a part of that. Ask customers what they pay now for the nearest thing, even if it is a person and a notebook.",
+      "## Keep two or three plans",
+      "A free or trial level to try it, one main plan that most people should choose, and one for bigger teams. If you need a table with twenty rows to explain the difference, the plans are wrong.",
+      "## Show the whole amount",
+      "Say whether tax is included, whether it renews automatically and how to cancel. Hidden additions bring refund requests, not revenue.",
+      "## Respect how people pay",
+      "Many Indian customers prefer UPI and dislike automatic renewals. Offering a prepaid pass for a month or a year may win people that a subscription would lose.",
+      "## Changing the price",
+      "Raise it for new customers first. Tell existing ones early, give them a date and a reason, and consider keeping their old price for a while. When people never push back on the price, it is probably too low.",
+      "## Discounts",
+      "Give them for something in return: annual payment, a testimonial with permission, or feedback calls. A discount given for nothing becomes the new price."
+    ]
+  }
+]
