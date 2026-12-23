@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { chapters, type Venture } from "@/data/ventures";
 
@@ -37,8 +38,7 @@ export default function Chapters({ items }: { items: Venture[] }) {
                   <Link className="btn btn--ghost" href={`/ventures/${v.slug}`}>The story</Link>
                 </div>
               </div>
-              {/* eslint-disable-next-line @next/next/no-img-element -- static screenshot */}
-              <img alt={`${v.name} home screen`} className="shot reveal" loading="lazy" src={v.shot} />
+              <Image alt={`${v.name} home screen`} className="shot reveal" height={900} sizes="(max-width: 60rem) 100vw, 58vw" src={v.shot!} width={1440} />
             </div>
           </section>
         );

@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Offer from "@/components/offer";
+import { page } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Studio" };
+export const metadata: Metadata = page("/studio", "Studio: how Founder House builds software", "The rules behind our products: you press send, data stays local where it can, scores are guidance, and practice tools cannot touch real money.");
 
 /** Rules the products already keep, each traced to one of them. */
 const rules = [
-  ["Nothing leaves without you", "Tools draft the mail and fill the form, then stop. You press send.", "AutoPilot Hustle, JobMail"],
-  ["Your data stays on your device", "Where a product can work locally, it does, with no network code at all.", "Cramwise, DevBuddy, Patternly"],
+  ["You press send", "Our tools prepare the reply or the booking message. A person checks it and sends it.", "ReviewFirn, SlotSkein"],
+  ["Local when it can be", "Where the job can be done in your browser, your file is not uploaded.", "CampusFlow marks, StockMarrow, CrawlMica"],
   ["Guidance, never a verdict", "A score helps you decide. It is never a bank's decision or a doctor's.", "Unnati, VitalCue"],
-  ["Safe by construction", "Practice tools are wired to test systems and cannot touch real money.", "FuturesForge, RateCart API"],
+  ["Practice stays practice", "The trading tool is wired to a test network and cannot place a real order.", "FuturesForge"],
 ];
 
 export default function Studio() {
@@ -16,21 +17,16 @@ export default function Studio() {
     <>
       <section className="container page-head">
         <h1>How the house builds</h1>
-        <p className="lead">Small products, each doing one job well, made for people who have no time for software that lies to them.</p>
+        <p className="lead">Small products, each doing one job, and client websites made with the same care.</p>
       </section>
       <section className="container block" style={{ paddingTop: 0 }}>
         <ul className="principles">
           {rules.map(([h, p, who]) => (
-            <li className="reveal" key={h}><h3>{h}</h3><p>{p}</p><small>Kept by {who}</small></li>
+            <li className="reveal" key={h}><h2>{h}</h2><p>{p}</p><small>Kept by {who}</small></li>
           ))}
         </ul>
       </section>
-      <section className="band">
-        <div className="container close">
-          <h2 className="reveal">See the rules at work</h2>
-          <Link className="btn btn--primary" href="/ventures">Browse the ventures</Link>
-        </div>
-      </section>
+      <Offer />
     </>
   );
 }

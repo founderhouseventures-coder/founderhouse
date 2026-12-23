@@ -1,0 +1,57 @@
+// Browser check against a running build: node scripts/smoke.mjs http://localhost:3000 [chrome|msedge]
+import assert from "node:assert/strict";
+import { chromium } from "playwright-core";
+
+const base = process.argv[2] ?? "http://localhost:3000";
+const site = "https://founderhouseventures.vercel.app";
+const browser = await chromium.launch({ channel: process.argv[3] ?? "chrome" });
+const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+const errors = [];
+page.on("pageerror", (e) => errors.push(e.message));
+// Vercel serves the analytics script, so it is missing on a local build.
+await page.route("**/_vercel/**", (r) => r.fulfill({ contentType: "text/javascript", body: "" }));
+
+const urls = [...(await (await fetch(`${base}/sitemap.xml`)).text()).matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
+const titles = new Set();
+for (const url of urls) {
+  const res = await fetch(url.replace(site, base));
+  const html = await res.text();
+  assert.equal(res.status, 200, url);
+  assert.equal(html.match(/rel="canonical" href="(.*?)"/)?.[1], url, `canonical of ${url}`);
+  titles.add(html.match(/<title>(.*?)<\/title>/)?.[1]);
+}
+assert.equal(titles.size, urls.length, "every page has its own title");
+assert.ok(((await (await fetch(`${base}/ventures`)).text()).match(/href="\/ventures\/[a-z0-9-]+"/g) ?? []).length >= 49, "product links are in the HTML");
+assert.equal((await fetch(`${base}/no-such-page`)).status, 404);
+
+await page.goto(base, { waitUntil: "networkidle" });
+await page.getByRole("button", { name: "Next", exact: true }).click();
+const slide = page.locator(".stage figure.on a");
+const [name, href] = [await slide.textContent(), await slide.getAttribute("href")];
+await slide.click();
+await page.waitForURL(`**${href}`);
+assert.equal(await page.getByRole("heading", { level: 1 }).innerText(), name, "the slide opens its own product");
+
+await page.goto(`${base}/ventures?house=constructor`, { waitUntil: "networkidle" });
+assert.equal(await page.locator(".ledger tbody tr").count(), 49, "an unknown filter shows everything");
+await page.getByRole("button", { name: /^Work & careers/ }).click();
+await page.waitForURL("**house=work");
+await page.waitForFunction(() => document.querySelectorAll(".ledger tbody tr").length < 49);
+
+await page.setViewportSize({ width: 390, height: 844 });
+await page.goto(base, { waitUntil: "networkidle" });
+await page.locator(".menu summary").click();
+await page.locator(".menu").getByRole("link", { name: "Contact" }).click();
+await page.waitForURL("**/contact");
+assert.equal(await page.locator(".menu[open]").count(), 0, "the menu closes after a tap");
+assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "no sideways scroll");
+await page.getByLabel("Your name").fill("Asha");
+await page.getByLabel("Tell us about it").fill("A site for my clinic");
+await page.getByRole("button", { name: "Open in my email app" }).click();
+await page.getByRole("status").getByText("Your email app").waitFor();
+
+await page.goto(`${base}/preview.html?n=Asha%20Clinic%209876543210&c=Pune`);
+assert.doesNotMatch(await page.locator("body").innerText(), /98765/, "a link cannot place a phone number on the concept page");
+assert.deepEqual(errors, []);
+await browser.close();
+console.log(`ok: ${urls.length} pages`);

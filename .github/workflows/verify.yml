@@ -9,14 +9,20 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
-          node-version: 22
+          node-version-file: package.json
           cache: npm
       - run: npm ci
       - run: npm run lint
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+      - name: Browser check on the built site
+        run: |
+          npx next start -p 3000 &
+          curl --retry 20 --retry-delay 1 --retry-all-errors -fsS -o /dev/null http://localhost:3000
+          npm run smoke -- http://localhost:3000 chrome

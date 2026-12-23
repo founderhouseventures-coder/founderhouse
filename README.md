@@ -1,49 +1,36 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Founder House
 
-## Getting Started
+The studio site: a website service for small Indian businesses, the products the studio runs, and guides. Live at <https://founderhouseventures.vercel.app>.
 
-First, run the development server:
+## Run it
+
+Needs Node 24.
 
 ```bash
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Before pushing: `npm run lint && npm run typecheck && npm test && npm run build`. With the build running (`npx next start`), `npm run smoke -- http://localhost:3000 chrome` checks every page in a browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Change something
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| What | Where |
+|---|---|
+| A product, its stage or link | `src/data/ventures.ts`. Counts on the site follow from it. Open the link and confirm it is ours: short names on vercel.app can belong to others |
+| Price, offer link, contact address | `src/lib/site.ts`, and the price line in `public/preview.html` |
+| Guides | `content/guides.json` |
+| Page title, description, canonical | `page()` in `src/lib/site.ts` |
+| Share image | `public/og.png` |
 
-## Learn More
+`public/preview.html` is the concept page linked from outreach mail. It is not indexed and only shows a client's own details when the link carries a valid signature.
 
-To learn more about Next.js, take a look at the following resources:
+## Jobs
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- **Verify**: all checks on every push and pull request.
+- **Weekly guide**: writes one guide, checks and builds it, then publishes. Skips without the `AETHER_API_KEY` secret.
+- **Uptime**: checks every product link every six hours. A failed run is mailed by GitHub to whoever last changed the schedule.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Release and roll back
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-
-## Project facts
-
-- **What it is:** Founder House is the site of a small venture studio that builds and runs its own products.
-- **Who it's for:** people curious about the studio's products.
-- **Live:** https://founderhouseventures.vercel.app
-- **Local setup:** see the run/setup steps above.
-- **Deploy:** Vercel builds every push to `main`.
-- **License:** MIT, see [LICENSE](LICENSE).
-
-### Environment variables
-
-None required for local use. `NEXT_PUBLIC_LEADHUB_URL` is optional: the contact form stays hidden without it. `AETHER_API_KEY` is a GitHub Actions secret for the daily guide.
+The Vercel build runs lint, types and tests first, so a failing commit never replaces the live site. To see what is live, run `vercel inspect founderhouseventures.vercel.app`. To go back, run `vercel rollback <previous deployment URL>`, then revert the commit on `main`.

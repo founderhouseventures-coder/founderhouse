@@ -65,6 +65,7 @@ section h2{font-size:clamp(1.6rem,3vw,2.3rem);line-height:1.15;letter-spacing:-.
 <main class="wrap"><section><h2 id="listtitle"></h2><div class="rows" id="rows"></div></section>
 <section id="visit"><h2>Find us</h2><div class="info"><div><h3>Address</h3><p id="addr"></p></div><div><h3>Timings</h3><p id="hours">Your real hours go here, updated in one place.</p></div><div><h3>Reviews</h3><p>Your real Google reviews go here. None are shown in this concept.</p></div></div></section></main>
 <div class="why"><div class="wrap"><h2>What this version would do for you</h2><ul id="why"></ul></div></div>
+<p class="wrap" style="padding-top:28px;padding-bottom:8px">Concept by <a href="https://founderhouseventures.vercel.app/">Founder House</a>. A finished website costs from ₹14,999. <a href="https://leadhub.leadhub.workers.dev/websites">See what is included</a>.</p>
 <aside class="reply"><div class="wrap" id="ask">Like the direction? Reply "yes" to the email this link came in.</div></aside>
 <script>
 (async () => {
@@ -78,7 +79,8 @@ section h2{font-size:clamp(1.6rem,3vw,2.3rem);line-height:1.15;letter-spacing:-.
     property:{h:(n,c)=>`Homes${c?` in ${c}`:''}, shown honestly.`,lead:'Look through current listings and ask for a visit in one tap.',cta:'Ask for a visit',form:'Plan a site visit',pick:'Looking for',list:'What we handle',items:[['Buy','Flats, floors and plots'],['Rent','Homes and offices'],['Sell or let','Get your property listed'],['Interiors','Design and execution']],why:['Buyers see listings without calling for every detail','Every enquiry arrives with name and need','Looks current, which matters for a big decision']},
   };
   const q = new URLSearchParams(location.search), $ = (id) => document.getElementById(id);
-  const clean = (v, n) => (v || '').replace(/[^\p{L}\p{M}\p{N} .,&'()\-]/gu, '').trim().slice(0, n);
+  const clean = (v, n) => (v || '').replace(/[^\p{L}\p{M}\p{N} .,&'()\-]/gu, '').replace(/(?:\p{N}[ .,()\-]*){6,}/gu, '').trim().slice(0, n);
+  // Long digit runs are dropped above, so a link cannot put someone's phone number on this page.
   // A client draft arrives signed after the '#'. Without a valid signature the page stays a plain concept, so nobody can put their own words here.
   const PUB = {"kty": "EC", "crv": "P-256", "x": "XMaOuYM0f51G3M3W3kbywXS4q3rnPPQdQl4eMZxR5kA", "y": "mVe48UfKpQdTnZLOtljzZt_wVY5xhodFT7yMvJTwtzY"};
   const bytes = (t) => Uint8Array.from(atob(t.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0));

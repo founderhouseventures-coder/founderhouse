@@ -10,7 +10,14 @@ permissions: {}
 jobs:
   ping:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
+      - name: The studio site shows its offer and contact address
+        run: |
+          site=https://founderhouseventures.vercel.app
+          curl -fsSL --retry 3 --retry-all-errors "$site" | grep -q 'leadhub.workers.dev/websites'
+          curl -fsSL --retry 3 --retry-all-errors "$site/contact" | grep -q 'mailto:'
+          curl -fsSL --retry 3 --retry-all-errors "$site/sitemap.xml" | grep -q '/guides/'
       - name: Every live site answers 200
         run: |
           bad=0
@@ -41,10 +48,10 @@ jobs:
           https://hustledeck.vercel.app
           https://jobmail-ruby.vercel.app
           https://kisansetu-wine-seven.vercel.app
-          https://modelatlas.vercel.app
+          https://free-ai-stack.vercel.app
           https://patternly-sable.vercel.app
           https://people-trestle.vercel.app
-          https://pulsearena.vercel.app
+          https://pulsearena-five.vercel.app
           https://quote-tern.vercel.app
           https://ratecart-api.vercel.app
           https://release-thimble.vercel.app

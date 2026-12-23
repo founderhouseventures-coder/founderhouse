@@ -6,44 +6,45 @@ import Motion from "@/components/motion";
 import { VaEvents } from "@/components/va-events";
 import { Analytics } from "@vercel/analytics/next";
 import Nav from "@/components/nav";
+import { ld, MAIL, OFFER, SITE } from "@/lib/site";
 import "./globals.css";
 
 const geist = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: { default: "Founder House Ventures", template: "%s · Founder House Ventures" },
-  description: "A venture studio that builds small, honest products for India and the people who work in it.",
-  metadataBase: new URL("https://founderhouseventures.vercel.app"),
-  alternates: { canonical: "/" },
-  openGraph: { type: "website", siteName: "Founder House Ventures", url: "/" },
+  title: { default: "Founder House Ventures", template: "%s · Founder House" },
+  metadataBase: new URL(SITE),
   twitter: { card: "summary_large_image" },
 };
 
-const orgLd = JSON.stringify({
-  "@context": "https://schema.org",
+const orgLd = ld({
   "@type": "Organization",
   name: "Founder House Ventures",
-  url: "https://founderhouseventures.vercel.app",
+  url: SITE,
+  logo: `${SITE}/brand/mark-1024.png`,
+  email: MAIL,
+  areaServed: "IN",
   sameAs: ["https://github.com/founderhouseventures-coder"],
 });
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={geist.variable} suppressHydrationWarning>
+    <html lang="en-IN" className={geist.variable} suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://api.fontshare.com" />
         <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=boska@500&display=swap" />
         <Script id="js-on" strategy="beforeInteractive">{"document.documentElement.classList.add('js')"}</Script>
       </head>
       <body>
-        <a className="visually-hidden" href="#main">Skip to content</a>
+        <a className="visually-hidden skip" href="#main">Skip to content</a>
         <Nav />
         <main id="main">{children}</main>
         <footer className="foot">
           <div className="container">
             <div className="word">Founder House</div>
             <nav aria-label="Footer">
-              <Link href="/ventures">Ventures</Link>
+              <a href={OFFER}>Websites</a>
+              <Link href="/ventures">Products</Link>
               <Link href="/studio">Studio</Link>
               <Link href="/contact">Contact</Link>
               <Link href="/guides">Guides</Link>
@@ -51,7 +52,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <Link href="/terms">Terms</Link>
               <a href="https://github.com/founderhouseventures-coder">GitHub</a>
             </nav>
-            <small>Founder House Ventures, a venture studio. Every product on this site is real and built in house.</small>
+            <small>Founder House Ventures, India. Websites for small businesses, and software built in house. Write to <a href={`mailto:${MAIL}`}>{MAIL}</a>.</small>
           </div>
         </footer>
         <Motion />
