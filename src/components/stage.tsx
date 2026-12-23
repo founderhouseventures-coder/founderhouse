@@ -19,7 +19,7 @@ export default function Stage({ items }: { items: Venture[] }) {
       {items.map((v, i) => (
         <figure className={i === on ? "on" : undefined} key={v.slug} aria-hidden={i !== on}>
           {/* eslint-disable-next-line @next/next/no-img-element -- static screenshot */}
-          <img alt={`${v.name}, the live product`} className="shot" src={v.shot} />
+          <img alt={`${v.name}, the live product`} className="shot" src={v.shot} loading={i ? "lazy" : undefined} />
           <figcaption>
             <div>
               <b><Link href={`/ventures/${v.slug}`} tabIndex={i === on ? 0 : -1}>{v.name}</Link></b>

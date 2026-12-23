@@ -34,3 +34,16 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## Project facts
+
+- **What it is:** Founder House is the site of a small venture studio that builds and runs its own products.
+- **Who it's for:** people curious about the studio's products.
+- **Live:** https://founderhouseventures.vercel.app
+- **Local setup:** see the run/setup steps above.
+- **Deploy:** Vercel builds every push to `main`.
+- **License:** MIT, see [LICENSE](LICENSE).
+
+### Environment variables
+
+None required for local use. `NEXT_PUBLIC_LEADHUB_URL` is optional: the contact form stays hidden without it. `AETHER_API_KEY` is a GitHub Actions secret for the daily guide.

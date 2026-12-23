@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import LeadForm from "@/components/lead-form";
 
 export const metadata: Metadata = { title: "Contact" };
 
@@ -10,6 +11,7 @@ export default function Contact() {
       <div className="actions" style={{ marginTop: "var(--space-xl)" }}>
         <a className="btn btn--primary" href="https://github.com/founderhouseventures-coder">Find us on GitHub</a>
       </div>
+      <LeadForm project="founderhouse" leadhub={process.env.NEXT_PUBLIC_LEADHUB_URL} />
     </section>
   );
 }

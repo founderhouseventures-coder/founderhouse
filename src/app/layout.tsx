@@ -3,6 +3,8 @@ import { Geist } from "next/font/google";
 import Link from "next/link";
 import Script from "next/script";
 import Motion from "@/components/motion";
+import { VaEvents } from "@/components/va-events";
+import { Analytics } from "@vercel/analytics/next";
 import Nav from "@/components/nav";
 import "./globals.css";
 
@@ -44,12 +46,17 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <Link href="/ventures">Ventures</Link>
               <Link href="/studio">Studio</Link>
               <Link href="/contact">Contact</Link>
+              <Link href="/guides">Guides</Link>
+              <Link href="/privacy">Privacy</Link>
+              <Link href="/terms">Terms</Link>
               <a href="https://github.com/founderhouseventures-coder">GitHub</a>
             </nav>
             <small>Founder House Ventures, a venture studio. Every product on this site is real and built in house.</small>
           </div>
         </footer>
         <Motion />
+        <Analytics />
+        <VaEvents />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: orgLd }} />
       </body>
     </html>
