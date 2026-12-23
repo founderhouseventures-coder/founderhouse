@@ -61,7 +61,7 @@ const deployed: Record<string, string> = {
   "catalog-skein": "https://catalog-skein.vercel.app",
   "trace-marsh": "https://trace-marsh.vercel.app",
   "slot-skein": "https://slot-skein.vercel.app",
-  "field-beryl": "https://field-beryl.vercel.app"
+  "field-beryl": "https://field-beryl-tau.vercel.app"
 };
 
 const v = (slug: string, name: string, house: House, stage: Stage, line: string, story: string, stack: string[], url = deployed[slug], shot = false): Venture =>
