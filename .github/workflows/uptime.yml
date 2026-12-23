@@ -63,7 +63,7 @@ jobs:
           https://unnati-farmer-platform.vercel.app
           https://vendor-gable.vercel.app
           https://vitalcue.vercel.app
-          https://waymark-goal-planner.vercel.app
+          https://waymark-black-kappa.vercel.app
           https://workundo-mauve.vercel.app
           URLS
           exit $bad

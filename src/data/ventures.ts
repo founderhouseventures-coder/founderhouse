@@ -34,7 +34,7 @@ const deployed: Record<string, string> = {
   "gatherly": "https://gatherly-olive.vercel.app",
   "applypost": "https://jobmail-ruby.vercel.app",
   "hustledeck": "https://hustledeck.vercel.app",
-  "waymark": "https://waymark-goal-planner.vercel.app",
+  "waymark": "https://waymark-black-kappa.vercel.app",
   "workundo": "https://workundo-mauve.vercel.app",
   "campusflow": "https://getcampusflow.vercel.app",
   "github-goodies": "https://github-goodies.vercel.app",
