@@ -8,7 +8,7 @@ export function enquiry(data: { name: string; business: string; need: string; me
   const body = [`Name: ${data.name}`, `Business and city: ${data.business || "-"}`, `Need: ${data.need}`, "", data.message].join("\r\n");
   const [su, full] = [encodeURIComponent(subject), encodeURIComponent(body)];
   // Hindi takes nine characters a letter in a link, and some mail apps refuse links over about 2,000. Those visitors paste the text instead.
-  const long = full.length > 1800;
+  const long = su.length + full.length > 1800;
   const text = long ? "" : full;
   return { body, long, mail: `mailto:${MAIL}?subject=${su}&body=${text}`, gmail: `https://mail.google.com/mail/?view=cm&to=${encodeURIComponent(MAIL)}&su=${su}&body=${text}` };
 }

@@ -22,4 +22,6 @@ test("a long Hindi message keeps the link short and the text whole", () => {
   const e = enquiry({ name: "आशा", business: "", need: "A new website", message });
   assert.ok(e.long && e.mail.length < 2000 && e.gmail.length < 2000);
   assert.ok(e.body.endsWith(message));
+  const near = enquiry({ name: "आशा", business: "दुकान ".repeat(20), need: "A new website", message: "a".repeat(700) });
+  assert.ok(near.mail.length < 2000 && near.gmail.length < 2000);
 });

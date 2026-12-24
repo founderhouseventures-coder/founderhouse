@@ -9,7 +9,7 @@ export default function PrivacyPage() {
       <h1>Privacy</h1>
       <p>This page covers the Founder House website. It has no accounts and shows no advertising.</p>
       <h2>When you write to us</h2>
-      <p>The contact form opens your own email app. Nothing you type is sent to or stored on this website. If you send the email, we receive your address and what you wrote, and use it to answer you and to do any work you ask for.</p>
+      <p>The contact form opens your own email app, or Gmail if you choose that button. Nothing you type is sent to or stored on this website. If you choose Gmail, your message is passed to Google when the page opens, before you press send. If you send the email, we receive your address and what you wrote, and use it to answer you and to do any work you ask for.</p>
       <h2>Services this site uses</h2>
       <ul>
         <li>Vercel hosts the site and may keep standard request logs. Vercel Web Analytics counts page views and button clicks without cookies.</li>

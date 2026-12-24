@@ -31,7 +31,7 @@ export default function EnquiryForm() {
   }
 
   return (
-    <form className="form" data-va="enquiry" onSubmit={submit}>
+    <form className="form" data-va="enquiry" onChange={() => { setMade(undefined); setStatus(""); }} onSubmit={submit}>
       <label htmlFor="name">Your name</label>
       <input autoComplete="name" id="name" maxLength={80} name="name" required />
       <label htmlFor="business">Business and city</label>

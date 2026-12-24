@@ -60,6 +60,8 @@ await page.getByRole("button", { name: "Open in my email app" }).click();
 await page.getByRole("status").getByText("If your email app opened").waitFor();
 assert.match(await page.getByLabel("Your message").inputValue(), /A site for my clinic$/);
 assert.match(await page.getByRole("link", { name: "Open in Gmail" }).getAttribute("href"), /^https:\/\/mail\.google\.com\/.*clinic$/);
+await page.getByLabel("Tell us about it").fill("Changed my mind");
+assert.equal(await page.getByLabel("Your message").count(), 0, "editing the form drops the old message");
 
 await page.goto(`${base}/preview.html?n=Asha%20Clinic%209876543210&c=Pune`);
 assert.doesNotMatch(await page.locator("body").innerText(), /98765/, "a link cannot place a phone number on the concept page");
