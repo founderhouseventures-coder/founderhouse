@@ -72,7 +72,7 @@ const v = (slug: string, name: string, house: House, stage: Stage, line: string,
 export const ventures: Venture[] = [
   v("kisansetu", "Unnati", "bharat", "live", "Trust, credit and clear records for India's farmers.",
     "Farm details kept in one place, with clear tools for trust, finance, markets and public schemes. The farmer chooses what to share, and every score is guidance, never a bank decision.",
-    ["Django REST", "Next.js"], "https://unnati-farmer-platform.vercel.app"),
+    ["Django REST", "Next.js"], "https://kisansetu-wine-seven.vercel.app"),
   v("pulsearena", "PulseArena", "bharat", "built", "Live 1v1 push-up battles on camera.",
     "Two players do push-ups at the same time. Pose detection on the phone counts the reps, and the score decides the battle.",
     ["TypeScript", "Pose detection", "WebSockets"]),
