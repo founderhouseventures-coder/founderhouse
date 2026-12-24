@@ -33,4 +33,4 @@ Before pushing: `npm run lint && npm run typecheck && npm test && npm run build`
 
 ## Release and roll back
 
-The Vercel build runs lint, types and tests first, so a failing commit never replaces the live site. To see what is live, run `vercel inspect founderhouseventures.vercel.app`. To go back, run `vercel rollback <previous deployment URL>`, then revert the commit on `main`.
+The Vercel build runs lint, types and tests first, so a failing commit never replaces the live site. To see what is live, run `vercel inspect founderhouseventures.vercel.app`. To go back, run `vercel rollback`: the free plan can only return to the deployment just before the live one. Then revert the commit on `main`. After a rollback new builds do not go live by themselves, so run `vercel promote <deployment URL>` on the build of the revert.

@@ -19,6 +19,7 @@ jobs:
           curl -fsSL --retry 3 --retry-all-errors "$site/contact" | grep -q 'mailto:'
           curl -fsSL --retry 3 --retry-all-errors "$site/sitemap.xml" | grep -q '/guides/'
       - name: Every live site answers 200
+        if: always()
         run: |
           bad=0
           while read -r url; do

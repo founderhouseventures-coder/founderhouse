@@ -21,7 +21,9 @@ for (const url of urls) {
   titles.add(html.match(/<title>(.*?)<\/title>/)?.[1]);
 }
 assert.equal(titles.size, urls.length, "every page has its own title");
-assert.ok(((await (await fetch(`${base}/ventures`)).text()).match(/href="\/ventures\/[a-z0-9-]+"/g) ?? []).length >= 49, "product links are in the HTML");
+const products = new Set([...(await (await fetch(`${base}/ventures`)).text()).matchAll(/href="(\/ventures\/[a-z0-9-]+)"/g)].map((m) => m[1]));
+assert.ok(products.size >= 49, "product links are in the HTML");
+for (const path of products) assert.equal((await fetch(base + path)).status, 200, path);
 assert.equal((await fetch(`${base}/no-such-page`)).status, 404);
 
 await page.goto(base, { waitUntil: "networkidle" });
@@ -41,14 +43,23 @@ await page.waitForFunction(() => document.querySelectorAll(".ledger tbody tr").l
 await page.setViewportSize({ width: 390, height: 844 });
 await page.goto(base, { waitUntil: "networkidle" });
 await page.locator(".menu summary").click();
+await page.mouse.click(195, 700);
+assert.equal(await page.locator(".menu[open]").count(), 0, "a tap outside closes the menu");
+await page.locator(".menu summary").click();
 await page.locator(".menu").getByRole("link", { name: "Contact" }).click();
 await page.waitForURL("**/contact");
 assert.equal(await page.locator(".menu[open]").count(), 0, "the menu closes after a tap");
 assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "no sideways scroll");
+await page.getByLabel("Your name").fill(" ");
+await page.getByLabel("Tell us about it").fill(" ");
+await page.getByRole("button", { name: "Open in my email app" }).click();
+await page.getByRole("status").getByText("Please add your name").waitFor();
 await page.getByLabel("Your name").fill("Asha");
 await page.getByLabel("Tell us about it").fill("A site for my clinic");
 await page.getByRole("button", { name: "Open in my email app" }).click();
-await page.getByRole("status").getByText("Your email app").waitFor();
+await page.getByRole("status").getByText("If your email app opened").waitFor();
+assert.match(await page.getByLabel("Your message").inputValue(), /A site for my clinic$/);
+assert.match(await page.getByRole("link", { name: "Open in Gmail" }).getAttribute("href"), /^https:\/\/mail\.google\.com\/.*clinic$/);
 
 await page.goto(`${base}/preview.html?n=Asha%20Clinic%209876543210&c=Pune`);
 assert.doesNotMatch(await page.locator("body").innerText(), /98765/, "a link cannot place a phone number on the concept page");

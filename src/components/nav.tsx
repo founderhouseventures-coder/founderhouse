@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { OFFER } from "@/lib/site";
 
 const links = [["/ventures", "Products"], ["/studio", "Studio"], ["/guides", "Guides"], ["/contact", "Contact"]];
@@ -12,6 +12,11 @@ export default function Nav() {
   const path = usePathname();
   const menu = useRef<HTMLDetailsElement>(null);
   const close = () => { if (menu.current) menu.current.open = false; };
+  useEffect(() => {
+    const outside = (e: PointerEvent) => { if (!menu.current?.contains(e.target as Node)) close(); };
+    document.addEventListener("pointerdown", outside);
+    return () => document.removeEventListener("pointerdown", outside);
+  }, []);
   const list = links.map(([href, label]) => (
     <li key={href}><Link aria-current={path.startsWith(href) ? "page" : undefined} href={href} onClick={close}>{label}</Link></li>
   ));

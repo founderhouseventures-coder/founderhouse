@@ -38,7 +38,7 @@ export default function Stage({ items }: { items: Venture[] }) {
       </div>
       <div className="stage-keys">
         <button className="chip" onClick={() => go(-1)} type="button">Previous</button>
-        <button className="chip" onClick={() => setPlaying(!playing)} type="button">{playing ? "Pause" : "Play"}</button>
+        <button className="chip stage-play" onClick={() => setPlaying(!playing)} type="button">{playing ? "Pause" : "Play"}</button>
         <button className="chip" onClick={() => go(1)} type="button">Next</button>
       </div>
     </section>

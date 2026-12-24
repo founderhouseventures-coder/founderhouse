@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { chapters, find, houses, stages, ventures, type Stage } from "@/data/ventures";
+import { chapters, find, houses, stages, ventures, type House, type Stage } from "@/data/ventures";
 import { crumbs, ld, MAIL, page } from "@/lib/site";
 
 export const generateStaticParams = () => ventures.map((v) => ({ slug: v.slug }));
@@ -10,10 +10,14 @@ export const generateStaticParams = () => ventures.map((v) => ({ slug: v.slug })
 export async function generateMetadata({ params }: PageProps<"/ventures/[slug]">): Promise<Metadata> {
   const v = find((await params).slug);
   if (!v) return {};
-  // A product nobody can open yet has little to offer a searcher.
-  return { ...page(`/ventures/${v.slug}`, `${v.name}: ${v.line.replace(/\.$/, "")}`, v.story), ...(v.url ? {} : { robots: { index: false } }) };
+  const meta = page(`/ventures/${v.slug}`, `${v.name}: ${v.line.replace(/\.$/, "")}`, v.story);
+  if (v.shot) meta.openGraph = { ...meta.openGraph, images: [{ url: v.shot, width: 1440, height: 900, alt: v.name }] };
+  // A page with only a line or two has little to offer a searcher.
+  if (!chapters[v.slug]) meta.robots = { index: false };
+  return meta;
 }
 
+const category: Partial<Record<House, string>> = { builders: "DeveloperApplication", operations: "BusinessApplication", commerce: "BusinessApplication" };
 const order: Stage[] = ["built", "preview", "live"];
 
 export default async function Venture({ params }: PageProps<"/ventures/[slug]">) {
@@ -29,7 +33,7 @@ export default async function Venture({ params }: PageProps<"/ventures/[slug]">)
     <div className={c ? "tinted" : undefined} style={c ? { "--h": c.hue, background: "var(--ch-bg)" } as React.CSSProperties : undefined}>
     <div className="container">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: crumbs(["Products", "/ventures"], [v.name, `/ventures/${v.slug}`]) }} />
-      {v.url && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld({ "@type": "SoftwareApplication", name: v.name, description: v.story, url: v.url, applicationCategory: "BusinessApplication", operatingSystem: "Web" }) }} />}
+      {v.url && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld({ "@type": "SoftwareApplication", name: v.name, description: v.story, url: v.url, applicationCategory: category[v.house], operatingSystem: "Web" }) }} />}
       <article className="detail">
         <div>
           <Link className="heat" href={`/ventures?house=${v.house}`}>{houses[v.house].name}</Link>
@@ -51,6 +55,7 @@ export default async function Venture({ params }: PageProps<"/ventures/[slug]">)
             ? <Image alt={`${v.name}, the live product`} className="shot" height={900} preload sizes="(max-width: 60rem) 100vw, 58vw" src={v.shot} style={{ height: "auto" }} width={1440} />
             : <div className="panel" style={{ aspectRatio: "16 / 10" }}><span>{v.name}</span></div>}
           <p className="lead" style={{ marginTop: "var(--space-xl)" }}>{v.story}</p>
+          {c?.more.map(([heading, text]) => <section className="more" key={heading}><h2>{heading}</h2><p>{text}</p></section>)}
         </div>
       </article>
       <nav className="pager" aria-label="More ventures">

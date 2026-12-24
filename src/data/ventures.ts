@@ -89,15 +89,15 @@ export const ventures: Venture[] = [
     "Finds job-related mail and shows the matches before anything is written to your sheet. Google sign-in runs on your own computer.",
     ["Python", "Gmail API"]),
   v("autopilot-cloud", "AutoPilot Hustle", "work", "built", "Local automations for the job hunt and the side hustle.",
-    "Finds jobs, fills applications, drafts recruiter replies and cold emails, and leaves them in Gmail drafts for you to send.",
+    "Finds jobs, fills applications and writes recruiter replies and cold emails. It can save them as Gmail drafts or, if you turn that on, send them.",
     ["Python", "Windows"]),
-  v("hustledeck", "HustleDeck", "work", "built", "Developer jobs, gigs and small projects in one queue.",
-    "Collects openings and public gigs in one list. You review every match, and every application stays in your hands.",
+  v("hustledeck", "HustleDeck", "work", "preview", "A job and gig queue for developers, in preview.",
+    "The public site runs on sample jobs, so you can see how matches and applications are reviewed. Real listings are not switched on yet.",
     ["TypeScript"]),
   v("waymark", "Waymark", "work", "built", "Turn a big goal into a roadmap you can follow.",
     "A goal becomes a flexible roadmap, weekly actions, learning resources and a review of progress each week.",
     ["TypeScript"]),
-  v("cramwise", "Cramwise", "work", "live", "One page. One next step. That's enough.",
+  v("cramwise", "Cramwise", "work", "live", "Turn a long exam list into small study sessions.",
     "A calm, local-first revision workspace that turns a long exam list into small sessions you can finish.",
     ["TypeScript"], "https://cramwise.vercel.app"),
   v("draftloom", "Clear Writing", "work", "live", "Paste a rough message. Get a clearer one.",
@@ -110,7 +110,7 @@ export const ventures: Venture[] = [
     "The site shows how requests will be matched with local professionals. Bookings are not switched on yet.",
     ["React", "Express", "PostgreSQL", "Socket.IO"]),
   v("campusflow", "CampusFlow", "work", "built", "Marks reports and parent updates for coaching centres.",
-    "Paste test marks from Excel to get averages, ranks and the students who need help, then send each parent their own child's marks on WhatsApp. The marks stay in your browser.",
+    "Paste test marks from Excel to get averages, ranks and the students who need help, then send each parent their own child's marks on WhatsApp. The marks report is made in your browser.",
     ["Next.js"]),
   v("github-goodies", "GitHub Goodies", "builders", "built", "Find open-source projects by what you want to build.",
     "A searchable directory of GitHub projects, with stars, activity and licence side by side.",
@@ -118,8 +118,8 @@ export const ventures: Venture[] = [
   v("modelatlas", "Free AI Stack", "builders", "built", "A field guide to free AI models and providers.",
     "A searchable catalogue of free-tier models, providers and developer tools for builders choosing before a prototype.",
     ["JavaScript"]),
-  v("echorelay", "Signal Room", "builders", "live", "Test the path from a browser mic to a WebSocket.",
-    "Choose an input, start a session and watch the live signal and the echoed frames come back.",
+  v("echorelay", "Signal Room", "builders", "preview", "Test the path from a browser mic to a WebSocket.",
+    "Choose an input and watch the signal and the echoed frames. The public site has no echo server connected yet, so a full test needs your own.",
     ["JavaScript", "WebSockets"], "https://echorelay.vercel.app"),
   v("futuresforge", "FuturesForge", "builders", "live", "Futures order practice on testnet only.",
     "A learning tool for previewing and placing futures orders. It is wired to the testnet and cannot touch real money.",
@@ -143,7 +143,7 @@ export const ventures: Venture[] = [
     "A workshop for medical colleges and health-tech teams on how a health model works and where it fails. It uses synthetic data and is not for diagnosis.",
     ["Python", "Streamlit", "Flask"]),
   v("sereina11y", "SereinA11y", "operations", "built", "Accessibility issues in your HTML, line by line.",
-    "Paste a page or component to get evidence for nine common issues, then save the report. It does not claim to certify a page.",
+    "Paste a page or component to get evidence for 13 common issues, then save the report. It does not claim to certify a page.",
     ["TypeScript"]),
   v("crawl-mica", "CrawlMica", "operations", "built", "Broken links in a static site, before you publish.",
     "Choose your build folder and it checks local links and page anchors. No file is uploaded.",
@@ -225,13 +225,49 @@ export const count = (s: Stage) => byStage(s).length;
 export const byStage = (s: Stage) => ventures.filter((x) => x.stage === s);
 export const find = (slug: string) => ventures.find((x) => x.slug === slug);
 
-/** The seven featured products. Each gets its own colour (an oklch hue) and one promise to remember it by. */
-export const chapters: Record<string, { hue: number; promise: string; who: string; pain: string }> = {
-  kisansetu: { hue: 145, promise: "A farmer's record, in the farmer's hands.", who: "Farmers and the people who lend to them", pain: "Farm details scattered across papers, with no clear trail for credit or schemes." },
-  cramwise: { hue: 245, promise: "One page. One next step.", who: "Students facing a long exam list", pain: "A syllabus so big you never know where to start." },
-  draftloom: { hue: 15, promise: "Paste it rough. Send it clear.", who: "Freelancers and teams writing to clients", pain: "Rough messages that take an hour to turn into a clear one." },
-  devbuddy: { hue: 195, promise: "Six months, one checklist a day.", who: "Self-taught developers chasing a first job", pain: "Studying hard without knowing if you're on track." },
-  echorelay: { hue: 330, promise: "Hear what your WebSocket hears.", who: "Developers building voice and audio apps", pain: "Audio that breaks somewhere between the mic and the server." },
-  futuresforge: { hue: 80, promise: "Practise the trade. Keep the money.", who: "People learning futures trading", pain: "Learning order types with real money on the line." },
-  "ratecart-api": { hue: 110, promise: "Every tenant, its own fair share.", who: "Teams running a multi-tenant API", pain: "One noisy client eating everyone else's quota." },
+/** The featured products, in the order they appear: what a small business owner can use today. Only these have enough to read to be offered to search engines. */
+export const chapters: Record<string, { hue: number; promise: string; who: string; pain: string; more: [heading: string, text: string][] }> = {
+  campusflow: { hue: 245, promise: "Every parent knows how the test went.", who: "Coaching centres and tuition teachers", pain: "Typing marks to every parent, one message at a time.", more: [
+    ["How it works", "Copy the marks from Excel or Google Sheets: a name, a parent's phone number and one column for each subject. Paste them and press Make report. You get the average for each subject, the rank of each student and a list of everyone below 40 per cent. Print the report or save it as a PDF."],
+    ["Telling parents", "Each student has a WhatsApp button. It opens a message with that child's marks and rank, addressed to that parent, and you press send. If you want a personal line, the remark writer drafts one in English, Hinglish or Hindi."],
+    ["What it does not do", "It does not take attendance, collect fees or store past tests. There is no parent login. Keep your marks sheet, because the report is made fresh each time you paste."],
+    ["Cost and data", "The marks report is free and needs no sign-up. AI remarks and revision plans are free for 10 a day. The marks report is made in your browser. The remark writer is different: the text you type there goes to an AI service, so leave out full names."],
+  ] },
+  "doc-spindle": { hue: 15, promise: "Ask once. See what is still missing.", who: "CA, tax and bookkeeping firms", pain: "Chasing the same Form 16 over WhatsApp, email and phone calls.", more: [
+    ["How it works", "Pick a ready checklist for ITR, monthly GST or audit, or save your own. The client gets a private link and uploads from a phone: PDF, JPG or PNG, up to 4 MB each. You accept each document or ask for it again with a note, such as a missing page."],
+    ["Reminders", "The WhatsApp reminder is written from whatever is still missing, with the client's upload link in it. You check it and press send. A list of what is overdue shows which clients need a call."],
+    ["What it does not do", "It does not file returns, read figures out of documents or connect to the income tax or GST portals. It collects the papers and keeps the record of who sent what."],
+    ["Cost and data", "Free for 3 active clients, with no card needed. The plan for unlimited clients is listed at Rs 999 a month plus GST. Files are encrypted where they are stored, each client sees only their own list, and a firm can turn on two-factor sign-in. A demo firm with sample clients is open to try first."],
+  ] },
+  "review-firn": { hue: 145, promise: "A calm reply, even to one star.", who: "Restaurants, clinics, salons and shops", pain: "Reviews left unanswered because the right words take too long.", more: [
+    ["How it works", "Paste the review with your business name and choose a style: warm, professional, short or Hinglish. You get a reply that thanks the customer, answers the point they raised and offers to talk directly when something went wrong. Edit it, copy it and post it from your Google Business Profile."],
+    ["Asking for reviews", "A second tool writes a short WhatsApp message that asks a customer for a review. It offers no reward, because Google does not allow one. Ask every customer, not only the happy ones."],
+    ["What it does not do", "It does not post to Google for you, remove a bad review or hide one. It is told not to admit fault, promise a refund or make up details, but it can still get something wrong, so read each reply before you post it."],
+    ["Cost and data", "Ten drafts a day are free, with no sign-up. The review you paste goes to an AI service to write the reply, so leave out phone numbers and, for a clinic, anything about a patient's health."],
+  ] },
+  "slot-skein": { hue: 330, promise: "One link. Bookings on your WhatsApp.", who: "Salons, tutors and small clinics", pain: "Ten messages back and forth to fix one appointment.", more: [
+    ["How it works", "Enter your services, working days, hours and the length of a slot. You get one link to put on Instagram, your Google Business Profile or your WhatsApp status. The customer opens it, picks a service, a day and a time, and sends you a ready WhatsApp message with all of it."],
+    ["Reminders", "You can also have a reminder written for the day before, for two hours before, or for a customer who did not turn up. You send it yourself."],
+    ["What it does not do", "There is no shared calendar behind the link, so it cannot tell a customer that a time is already taken. You confirm each booking on WhatsApp. If your hours change, make a new link and share it again. It takes no payments."],
+    ["Cost and data", "The booking link is free, with no sign-up. Written reminders are free for 10 a day. Your setup is stored inside the link itself and each booking goes straight to your WhatsApp, so we keep no customer list."],
+  ] },
+  "stock-marrow": { hue: 80, promise: "Order before the shelf goes empty.", who: "Shops and small warehouses that reorder from a sheet", pain: "Finding out an item has finished when a customer asks for it.", more: [
+    ["How it works", "Export your stock as a CSV file with the item code, name, quantity in hand and daily sales, or the units sold in 30 days. Column names from Shopify, Square, Zoho and Vyapar are understood. Every item that will run out before its supplier can deliver is marked, with a suggested quantity."],
+    ["Purchase orders", "Download one order for each supplier, in rupees, and send it the way you already do. Check the quantities first: only you know about a festival week or a minimum order."],
+    ["What it does not do", "It is a planner, not a billing or stock system. It does not update your stock, talk to suppliers or remember last week's file. An item with no sales gets no estimate, because there is nothing to work from. One file can be up to 1 MB and 2,500 items."],
+    ["Cost and data", "You can use the worksheet without signing up. The file is read in your browser tab and is not uploaded. A sample stock file is there if you want to see the result before using your own."],
+  ] },
+  "quote-tern": { hue: 110, promise: "One clear price. One clear yes.", who: "Freelancers, studios and service teams", pain: "A price agreed in chat that nobody can find a month later.", more: [
+    ["How it works", "Name the client, choose a currency and add each item with its quantity and price. Add GST and your GSTIN if they apply. When you publish, the items are locked and you get a private link that lasts seven days. You can withdraw it at any time."],
+    ["What the client sees", "The client opens one page with the items and the total and can accept it there. You see when they first opened it and when they accepted. If you added a UPI ID, they get a payment link for the exact total after accepting. The page also prints cleanly."],
+    ["What it does not do", "Accepting a quote records a decision. It is not a signed contract and it takes no payment by itself. Quotes are not emailed for you: you send the link. Anyone who has the link can open it, so send it only to your client."],
+    ["Cost and data", "Free for 5 quotes a month. Larger plans are listed on its site. Quotes stay private until you share a link. A studio with sample data is open to try without an account."],
+  ] },
+  "field-beryl": { hue: 195, promise: "Every job has an owner and a result.", who: "AC, plumbing and pest-control teams", pain: "Calling each technician to ask which jobs are finished.", more: [
+    ["How it works", "The office writes the job, picks a date and assigns a technician. The technician signs in from a phone browser and sees only their own jobs, with no app to install. To close a job they tick both checks and write a short result, and the office reviews it."],
+    ["Keeping the customer informed", "A button prepares a WhatsApp message with the status or the result of the job. You check it and send it. The office can also move a job to another day or another technician, and download the list as a CSV file."],
+    ["What it does not do", "It does not track where technicians are, send messages on its own, make invoices or take payments. It needs a phone with internet at the site."],
+    ["Cost and data", "Free for one dispatcher and two technicians. Larger plans are listed on its site. A studio with sample jobs is open to try without an account. Use it for job details, and keep customers' private information out of the notes."],
+  ] },
 };
+export const featured = Object.keys(chapters).map((slug) => find(slug)!);

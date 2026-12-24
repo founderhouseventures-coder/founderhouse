@@ -5,12 +5,12 @@ import Chapters from "@/components/chapters";
 import Offer from "@/components/offer";
 import Stage from "@/components/stage";
 import { allGuides } from "@/data/guides";
-import { chapters, count, ventures } from "@/data/ventures";
+import { count, featured, ventures } from "@/data/ventures";
 import { OFFER, page, PRICE } from "@/lib/site";
 
 const title = "Founder House: websites and software for small Indian businesses";
 export const metadata: Metadata = {
-  ...page("/", title, `Business websites from ${PRICE}, live in 7 days, by a studio that runs its own software for coaching centres, CA firms, shops and developers.`),
+  ...page("/", title, `Business websites from ${PRICE}, live 7 days after your content arrives, by a studio that runs its own software for coaching centres, CA firms and shops.`),
   title: { absolute: title },
 };
 
@@ -19,7 +19,6 @@ const words = (text: string) => text.split(" ").map((w, i) => (
 ));
 
 export default function Home() {
-  const featured = ventures.filter((v) => chapters[v.slug]);
   const headline = "Websites and software for small Indian businesses.";
 
   return (
@@ -27,7 +26,7 @@ export default function Home() {
       <section className="container hero">
         <div>
           <h1 aria-label={headline}>{words(headline)}</h1>
-          <p className="lead">Get a website from {PRICE}, live in 7 days, from a studio that builds and runs {count("live")} products of its own.</p>
+          <p className="lead">Customers look you up before they call. Give them your prices, timings and a WhatsApp button, from {PRICE}, live 7 days after your content arrives.</p>
           <div className="actions">
             <a className="btn btn--primary" href={OFFER}>Get a website</a>
             <a className="btn btn--ghost" href="#products">See the products</a>
@@ -35,6 +34,8 @@ export default function Home() {
         </div>
         <Stage items={featured} />
       </section>
+
+      <Offer />
 
       <section className="container block" id="products">
         <h2 className="statement reveal">{count("live")} products are open. Start with these {featured.length}.</h2>
@@ -56,8 +57,6 @@ export default function Home() {
           {allGuides.slice(0, 3).map((g) => <li key={g.slug}><Link href={`/guides/${g.slug}`}>{g.title}</Link><p>{g.description}</p></li>)}
         </ul>
       </section>
-
-      <Offer />
     </>
   );
 }
