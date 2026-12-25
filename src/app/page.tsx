@@ -3,7 +3,7 @@ import { Fragment } from "react";
 import Link from "next/link";
 import Chapters from "@/components/chapters";
 import Offer from "@/components/offer";
-import Stage from "@/components/stage";
+import House from "@/components/house";
 import { allGuides } from "@/data/guides";
 import { count, featured, ventures } from "@/data/ventures";
 import { OFFER, page, PRICE } from "@/lib/site";
@@ -32,7 +32,7 @@ export default function Home() {
             <a className="btn btn--ghost" href="#products">See the products</a>
           </div>
         </div>
-        <Stage items={featured} />
+        <House />
       </section>
 
       <Offer />

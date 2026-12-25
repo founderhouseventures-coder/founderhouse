@@ -27,12 +27,12 @@ for (const path of products) assert.equal((await fetch(base + path)).status, 200
 assert.equal((await fetch(`${base}/no-such-page`)).status, 404);
 
 await page.goto(base, { waitUntil: "networkidle" });
-await page.getByRole("button", { name: "Next", exact: true }).click();
-const slide = page.locator(".stage figure.on a");
-const [name, href] = [await slide.textContent(), await slide.getAttribute("href")];
-await slide.click();
-await page.waitForURL(`**${href}`);
-assert.equal(await page.getByRole("heading", { level: 1 }).innerText(), name, "the slide opens its own product");
+await page.locator(".window[aria-pressed=true]").focus();
+await page.keyboard.press("ArrowDown");
+const name = (await page.locator(".window:focus").getAttribute("aria-label")).split(",")[0];
+await page.getByRole("link", { name: `See ${name}`, exact: true }).click();
+await page.waitForURL("**/ventures/*");
+assert.equal(await page.getByRole("heading", { level: 1 }).innerText(), name, "the open window leads to its own product");
 
 await page.goto(`${base}/ventures?house=constructor`, { waitUntil: "networkidle" });
 assert.equal(await page.locator(".ledger tbody tr").count(), 49, "an unknown filter shows everything");
