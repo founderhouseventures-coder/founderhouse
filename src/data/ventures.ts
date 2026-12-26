@@ -129,7 +129,7 @@ export const ventures: Venture[] = [
     ["Go"], "https://ratecart-api.vercel.app"),
   v("opsdeck", "DeskPilot", "builders", "preview", "One dashboard for a laptop's scheduled tasks.",
     "A local-first control centre for the Windows tasks on one machine, with a safe hosted preview.",
-    ["JavaScript"], "https://deskpilot-control-center.onrender.com"),
+    ["JavaScript"], "https://deskpilot-ten.vercel.app"),
   v("streamscope", "ScreenScope", "builders", "built", "Explore a film and TV catalogue by the numbers.",
     "Search titles, compare genres and formats, and explore release years and audience ratings.",
     ["Python", "MySQL"]),
