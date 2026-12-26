@@ -38,7 +38,7 @@ export const deployed: Record<string, string> = {
   "workundo": "https://workundo-mauve.vercel.app",
   "campusflow": "https://getcampusflow.vercel.app",
   "github-goodies": "https://github-goodies.vercel.app",
-  "modelatlas": "https://free-ai-stack.vercel.app",
+  "modelatlas": "https://modelatlas-mocha.vercel.app",
   "vitalcue": "https://vitalcue.vercel.app",
   "sereina11y": "https://sereina11y.vercel.app",
   "crawl-mica": "https://crawl-mica.vercel.app",
