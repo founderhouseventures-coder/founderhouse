@@ -9,7 +9,8 @@ export const MAIL = "founderhouse.ventures@gmail.com";
 
 /** Title, description, canonical and share card for one page. The path is required, so no page can point search engines at another. */
 export const page = (path: string, title: string, description: string, type: "website" | "article" = "website"): Metadata => ({
-  title,
+  // Search results cut titles near 65 characters, so a long one goes without the studio name.
+  title: title.length > 49 ? { absolute: title } : title,
   description,
   alternates: { canonical: path },
   openGraph: { type, title, description, url: path, siteName: "Founder House Ventures", locale: "en_IN", images: [{ url: "/og.png", width: 1200, height: 630, alt: "Founder House: software and websites for small Indian businesses" }] },
