@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 
 export const SITE = "https://founderhouseventures.vercel.app";
-/** The website service has its own page, with scope, price and FAQ. */
-export const OFFER = "https://leadhub.leadhub.workers.dev/websites";
+/** The website service page: scope, price and questions. */
+export const OFFER = "/websites";
 export const PRICE = "₹14,999";
-/** The studio's public business address, the same one the offer page shows. */
+/** The studio's public business address. */
 export const MAIL = "founderhouse.ventures@gmail.com";
 
 /** Title, description, canonical and share card for one page. The path is required, so no page can point search engines at another. */

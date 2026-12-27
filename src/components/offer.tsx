@@ -9,7 +9,7 @@ export default function Offer() {
         <h2>A website for your business, from {PRICE}</h2>
         <p className="lead">Designed for your trade, with WhatsApp, call and enquiry buttons. One fixed price in writing before work starts, live 7 days after your content arrives, with the domain in your name.</p>
         <div className="actions">
-          <a className="btn btn--primary" href={OFFER}>See what is included</a>
+          <Link className="btn btn--primary" href={OFFER}>See what is included</Link>
           <Link className="btn btn--ghost" href="/contact">Ask a question</Link>
         </div>
       </div>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import EnquiryForm from "@/components/enquiry-form";
 import { MAIL, OFFER, page, PRICE } from "@/lib/site";
 
@@ -14,7 +15,7 @@ export default function Contact() {
       <EnquiryForm />
         <dl className="answers">
           <div><dt>Email</dt><dd><a href={`mailto:${MAIL}`}>{MAIL}</a></dd></div>
-          <div><dt>Website quotes</dt><dd>Say what the business does, your city, and what customers should do on the site. <a href={OFFER}>See price and scope</a>.</dd></div>
+          <div><dt>Website quotes</dt><dd>Say what the business does, your city, and what customers should do on the site. <Link href={OFFER}>See price and scope</Link>.</dd></div>
           <div><dt>Product help</dt><dd>Name the product and what you saw. A screenshot helps. Please leave out passwords and customer data.</dd></div>
           <div><dt>Security report</dt><dd>Email us with &quot;Security&quot; in the subject. Please do not post it publicly first.</dd></div>
         </dl>

@@ -43,7 +43,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <div className="container">
             <div className="word">Founder House</div>
             <nav aria-label="Footer">
-              <a href={OFFER}>Websites</a>
+              <Link href={OFFER}>Websites</Link>
               <Link href="/ventures">Products</Link>
               <Link href="/studio">Studio</Link>
               <Link href="/contact">Contact</Link>

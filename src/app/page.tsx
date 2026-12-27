@@ -28,7 +28,7 @@ export default function Home() {
           <h1 aria-label={headline}>{words(headline)}</h1>
           <p className="lead">Customers look you up before they call. Give them your prices, timings and a WhatsApp button, from {PRICE}, live 7 days after your content arrives.</p>
           <div className="actions">
-            <a className="btn btn--primary" href={OFFER}>Get a website</a>
+            <Link className="btn btn--primary" href={OFFER}>Get a website</Link>
             <a className="btn btn--ghost" href="#products">See the products</a>
           </div>
         </div>

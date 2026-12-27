@@ -63,6 +63,12 @@ assert.match(await page.getByRole("link", { name: "Open in Gmail" }).getAttribut
 await page.getByLabel("Tell us about it").fill("Changed my mind");
 assert.equal(await page.getByLabel("Your message").count(), 0, "editing the form drops the old message");
 
+await page.goto(`${base}/websites`, { waitUntil: "networkidle" });
+await page.getByLabel("Business name").fill("Asha Dental");
+await page.getByLabel("City or area").fill("Jaipur");
+await page.getByRole("button", { name: "Show my sample page" }).click();
+await page.getByRole("heading", { name: "Your dentist in Jaipur, one message away." }).waitFor();
+
 await page.goto(`${base}/preview.html?n=Asha%20Clinic%209876543210&c=Pune`);
 assert.doesNotMatch(await page.locator("body").innerText(), /98765/, "a link cannot place a phone number on the concept page");
 assert.deepEqual(errors, []);

@@ -25,7 +25,7 @@ export default function Nav() {
       <div className="container">
         <Link className="mark" href="/" onClick={close}><Image src="/brand/mark.svg" alt="" width={28} height={28} />Founder House</Link>
         <nav aria-label="Main" className="nav-wide"><ul>{list}</ul></nav>
-        <a className="btn btn--primary btn--sm" href={OFFER}>Get a website</a>
+        <Link className="btn btn--primary btn--sm" href={OFFER}>Get a website</Link>
         <details className="menu" onKeyDown={(e) => { if (e.key === "Escape") { close(); menu.current?.querySelector("summary")?.focus(); } }} ref={menu}>
           <summary>Menu</summary>
           <nav aria-label="Main"><ul>{list}</ul></nav>
