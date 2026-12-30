@@ -35,10 +35,10 @@ await page.waitForURL("**/ventures/*");
 assert.equal(await page.getByRole("heading", { level: 1 }).innerText(), name, "the open window leads to its own product");
 
 await page.goto(`${base}/ventures?house=constructor`, { waitUntil: "networkidle" });
-assert.equal(await page.locator(".ledger tbody tr").count(), 49, "an unknown filter shows everything");
+assert.equal(await page.locator(".ledger tbody tr").count(), products.size, "an unknown filter shows everything");
 await page.getByRole("button", { name: /^Work & careers/ }).click();
 await page.waitForURL("**house=work");
-await page.waitForFunction(() => document.querySelectorAll(".ledger tbody tr").length < 49);
+await page.waitForFunction((total) => document.querySelectorAll(".ledger tbody tr").length < total, products.size);
 
 await page.setViewportSize({ width: 390, height: 844 });
 await page.goto(base, { waitUntil: "networkidle" });
