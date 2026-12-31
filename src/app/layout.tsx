@@ -1,15 +1,14 @@
 import type { Metadata } from "next";
-import { Geist } from "next/font/google";
+import { Mukta, Vesper_Libre } from "next/font/google";
 import Link from "next/link";
-import Script from "next/script";
-import Motion from "@/components/motion";
 import { VaEvents } from "@/components/va-events";
 import { Analytics } from "@vercel/analytics/next";
 import Nav from "@/components/nav";
 import { ld, MAIL, OFFER, SITE } from "@/lib/site";
 import "./globals.css";
 
-const geist = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
+const mukta = Mukta({ variable: "--font-mukta", subsets: ["latin"], weight: ["400", "600"] });
+const vesper = Vesper_Libre({ variable: "--font-vesper", subsets: ["latin"], weight: "700" });
 
 export const metadata: Metadata = {
   title: { default: "Founder House Ventures", template: "%s · Founder House" },
@@ -29,12 +28,7 @@ const orgLd = ld({
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-IN" className={geist.variable} suppressHydrationWarning>
-      <head>
-        <link rel="preconnect" href="https://api.fontshare.com" />
-        <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=boska@500&display=swap" />
-        <Script id="js-on" strategy="beforeInteractive">{"document.documentElement.classList.add('js')"}</Script>
-      </head>
+    <html lang="en-IN" className={`${mukta.variable} ${vesper.variable}`}>
       <body>
         <a className="visually-hidden skip" href="#main">Skip to content</a>
         <Nav />
@@ -44,6 +38,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <div className="word">Founder House</div>
             <nav aria-label="Footer">
               <Link href={OFFER}>Websites</Link>
+              <Link href="/four">Four lines game</Link>
               <Link href="/ventures">Products</Link>
               <Link href="/studio">Studio</Link>
               <Link href="/contact">Contact</Link>
@@ -55,7 +50,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <small>Founder House Ventures, India. Websites for small businesses, and software built in house. Write to <a href={`mailto:${MAIL}`}>{MAIL}</a>.</small>
           </div>
         </footer>
-        <Motion />
         <Analytics />
         <VaEvents />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: orgLd }} />

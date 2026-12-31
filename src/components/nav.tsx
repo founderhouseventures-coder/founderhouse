@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { OFFER } from "@/lib/site";
 
-const links = [["/ventures", "Products"], ["/studio", "Studio"], ["/guides", "Guides"], ["/contact", "Contact"]];
+const links = [["/#cards", "Cards"], ["/four", "The game"], ["/ventures", "Products"], ["/guides", "Guides"], ["/contact", "Contact"]];
 
 export default function Nav() {
   const path = usePathname();
