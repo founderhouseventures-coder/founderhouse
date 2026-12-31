@@ -21,7 +21,8 @@ Before pushing: `npm run lint && npm run typecheck && npm test && npm run build`
 | Price, offer link, contact address | `src/lib/site.ts`, and the price line in `public/preview.html` |
 | Guides | `content/guides.json` |
 | Page title, description, canonical | `page()` in `src/lib/site.ts` |
-| Share image | `public/og.png` |
+| Trades, card lines, the five people and ready texts (`/cards`, `/four`) | `src/data/trades.ts` |
+| Share images | `public/og.png`, `public/og-four*.png` (one for each score) |
 
 `public/preview.html` is the concept page linked from outreach mail. It is not indexed and only shows a client's own details when the link carries a valid signature.
 

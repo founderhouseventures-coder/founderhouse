@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { trades } from "@/data/trades";
 import { crumbs, ld, MAIL, OFFER, page, PRICE } from "@/lib/site";
 
 export const metadata: Metadata = page(OFFER, `Business website from ${PRICE}`, `A website for your clinic, coaching centre, salon or shop from ${PRICE}. Fixed price in writing, live 7 days after your content arrives, domain in your name.`);
-
-const trades = [["dental", "Dental clinic"], ["clinic", "Clinic"], ["coaching", "Coaching centre"], ["salon", "Salon"], ["restaurant", "Restaurant"], ["gym", "Gym"], ["hotel", "Hotel"], ["property", "Property"]];
 
 const included = [
   ["Design for your trade", "Colours, words and layout chosen for your business and your customers. It opens well on a phone first."],
@@ -44,7 +43,7 @@ export default function Websites() {
           <label htmlFor="c">City or area</label>
           <input autoComplete="address-level2" id="c" maxLength={30} name="c" />
           <label htmlFor="k">Type of business</label>
-          <select id="k" name="k">{trades.map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select>
+          <select id="k" name="k">{trades.map((t) => <option key={t.slug} value={t.slug}>{t.name}</option>)}</select>
           <button className="btn btn--primary" type="submit">Show my sample page</button>
         </form>
       </section>

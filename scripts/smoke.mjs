@@ -27,12 +27,26 @@ for (const path of products) assert.equal((await fetch(base + path)).status, 200
 assert.equal((await fetch(`${base}/no-such-page`)).status, 404);
 
 await page.goto(base, { waitUntil: "networkidle" });
-await page.locator(".window[aria-pressed=true]").focus();
-await page.keyboard.press("ArrowDown");
-const name = (await page.locator(".window:focus").getAttribute("aria-label")).split(",")[0];
-await page.getByRole("link", { name: `See ${name}`, exact: true }).click();
-await page.waitForURL("**/ventures/*");
-assert.equal(await page.getByRole("heading", { level: 1 }).innerText(), name, "the open window leads to its own product");
+await page.getByLabel("Business name").fill("Asha Salon");
+await page.getByLabel("Type of business").selectOption("salon");
+await page.getByRole("button", { name: "Turn the card over" }).click();
+await page.locator(".mini").getByText("Book a slot").waitFor();
+await page.locator(".mini").getByText("Asha Salon").waitFor();
+await page.goto(`${base}/cards/salon`, { waitUntil: "networkidle" });
+assert.match(await page.locator(".take pre").first().innerText(), /^Asha Salon is a salon/, "the name follows to the ready texts");
+
+await page.goto(`${base}/four/salon`, { waitUntil: "networkidle" });
+for (const line of ["Phone number", "Instagram name", "Timings and weekly off", "Rates of common services"]) await page.getByLabel(line).check();
+assert.ok(await page.getByLabel("A pair of scissors").isDisabled(), "a fifth line does not fit");
+await page.getByRole("button", { name: "Print the card" }).click();
+await page.waitForURL("**/four/salon/abcd/mine");
+await page.getByRole("heading", { name: "All five called." }).waitFor();
+assert.match(await page.getByRole("link", { name: "Send on WhatsApp" }).getAttribute("href"), /four%2Fsalon%2Fabcd$/);
+await page.goto(`${base}/four/salon/efgh`, { waitUntil: "networkidle" });
+await page.getByRole("link", { name: "Print my card" }).click();
+await page.locator(".friend", { hasText: "1 of 5" }).waitFor();
+for (const bad of ["four/salon/dcba", "four/salon/abcd/yours", "four/nobody", "cards/nobody"]) assert.match(await (await fetch(`${base}/${bad}`)).text(), /name="robots" content="noindex/, bad);
+assert.match((await fetch(`${base}/four/salon/print?l=a&l=c`)).url, /four\/salon$/, "a half filled card goes back");
 
 await page.goto(`${base}/ventures?house=constructor`, { waitUntil: "networkidle" });
 assert.equal(await page.locator(".ledger tbody tr").count(), products.size, "an unknown filter shows everything");

@@ -22,7 +22,7 @@ export default function Studio() {
       <section className="container block" style={{ paddingTop: 0 }}>
         <ul className="principles">
           {rules.map(([h, p, who]) => (
-            <li className="reveal" key={h}><h2>{h}</h2><p>{p}</p><small>Kept by {who}</small></li>
+            <li key={h}><h2>{h}</h2><p>{p}</p><small>Kept by {who}</small></li>
           ))}
         </ul>
       </section>
