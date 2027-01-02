@@ -15,7 +15,7 @@ jobs:
       - name: The studio site shows its offer and contact address
         run: |
           site=https://founderhouseventures.vercel.app
-          curl -fsSL --retry 3 --retry-all-errors "$site" | grep -q 'leadhub.workers.dev/websites'
+          curl -fsSL --retry 3 --retry-all-errors "$site" | grep -q 'href="/websites"'
           curl -fsSL --retry 3 --retry-all-errors "$site/contact" | grep -q 'mailto:'
           curl -fsSL --retry 3 --retry-all-errors "$site/sitemap.xml" | grep -q '/guides/'
       - name: Every live site answers 200
